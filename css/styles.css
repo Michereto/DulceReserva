@@ -1,0 +1,85 @@
+/* Fuentes locales del proyecto */
+
+@font-face {
+    font-family: "Playfair Display";
+    src: url("../fonts/PlayfairDisplay-Bold.ttf");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Roboto";
+    src: url("../fonts/Roboto-Regular.ttf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Roboto";
+    src: url("../fonts/Roboto-Bold.ttf");
+    font-weight: 700;
+}
+
+
+/* Colores de la guía de estilos */
+
+:root {
+    --color-principal: #4E2C1F;
+    --color-secundario: #8B5E3C;
+    --color-acento: #D9B68D;
+    --color-fondo: #F7EDE2;
+    --color-texto: #333333;
+}
+
+
+/* Estilos generales de la página */
+
+body {
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+/* Estilos de los encabezados */
+
+h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--color-principal);
+}
+
+h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-principal);
+}
+
+h3 {
+    font-family: "Roboto", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-principal);
+}
+
+/* Menú de navegación */
+
+.menu-principal {
+    background-color: var(--color-principal);
+}
+
+/* Pie de página */
+
+.pie-pagina {
+    background-color: var(--color-principal);
+    color: var(--color-fondo);
+}
+
+.pie-pagina a {
+    color: var(--color-fondo);
+    text-decoration: none;
+}
+
+.pie-pagina a:hover {
+    color: var(--color-acento);
+}

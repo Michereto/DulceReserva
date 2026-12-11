@@ -38,7 +38,101 @@ Cuando se proponga una modificación, se seguirán estos pasos:
 
 | ID | Fecha | Cambio propuesto | Impacto | Decisión | Responsable | Documentación afectada |
 |---|---|---|---|---|---|---|
-| - | - | Sin cambios reales registrados | - | - | - | - |
+| C01 | 10/12/2026 | Gestionar una única tienda y su obrador | Alcance | Aprobado | Miguel Angel Moya Gonzalez | Requisitos y diseño |
+| C02 | 10/12/2026 | Sustituir el menú lateral por un menú superior responsive | Diseño | Aprobado | Miguel Angel Moya Gonzalez | Prototipo y diseño |
+| C03 | 10/12/2026 | Limitar los roscones a 200 unidades diarias durante su temporada | Funcional | Aprobado | Miguel Angel Moya Gonzalez | Requisitos y pruebas |
+| C04 | 10/12/2026 | Establecer límites diarios para las milhojas individuales | Funcional | Aprobado | Miguel Angel Moya Gonzalez | Requisitos y pruebas |
+| C05 | 10/12/2026 | Incorporar tartas de milhojas según el número de personas | Funcional | Aprobado | Miguel Angel Moya Gonzalez | Requisitos y pruebas |
+
+### 3.1. C01 - Gestión de una única tienda
+
+- **Identificador:** C01
+- **Fecha de solicitud:** 10/12/2026
+- **Responsable:** Miguel Angel Moya Gonzalez.
+- **Descripción del cambio:** Gestionar una única tienda y su obrador.
+- **Motivo de la solicitud:** Simplificar el desarrollo de la primera versión.
+- **Requisitos afectados:** Gestión de tiendas, encargos y filtros.
+- **Tareas afectadas:** Diseño, desarrollo y base de datos.
+- **Impacto en el tiempo:** Reduce la complejidad del desarrollo.
+- **Impacto en recursos o costes:** No se prevén costes adicionales.
+- **Impacto en el alcance del proyecto:** Se reduce el alcance inicial.
+- **Decisión:** Aprobado.
+- **Justificación de la decisión:** Se prioriza el funcionamiento correcto de una tienda antes de ampliar la aplicación.
+- **Documentación que debe actualizarse:** Requisitos, diseño y planificación.
+- **Fecha de aplicación:** Pendiente de completar.
+- **Comprobación posterior:** Pendiente.
+
+### 3.2. C02 - Menú de navegación superior
+
+- **Identificador:** C02
+- **Fecha de solicitud:** 10/12/2026
+- **Responsable:** Miguel Angel Moya Gonzalez.
+- **Descripción del cambio:** Sustituir el menú lateral del prototipo por un menú superior responsive.
+- **Motivo de la solicitud:** Adaptar el diseño a los requisitos de la Fase 5A.
+- **Requisitos afectados:** Navegación y diseño de interfaces.
+- **Tareas afectadas:** Maquetación de las cuatro pantallas.
+- **Impacto en el tiempo:** Requiere adaptar la estructura HTML prevista.
+- **Impacto en recursos o costes:** Sin costes adicionales.
+- **Impacto en el alcance del proyecto:** No modifica las funcionalidades principales.
+- **Decisión:** Aprobado.
+- **Justificación de la decisión:** Facilita la navegación y la adaptación a diferentes tamaños de pantalla mediante Bootstrap.
+- **Documentación que debe actualizarse:** Diseño y prototipo.
+- **Fecha de aplicación:** 10/12/2026, en index.html.
+- **Comprobación posterior:** Menú incorporado en la página de inicio. Pendiente de incorporarlo y comprobarlo en las demás pantallas.
+
+### 3.3. C03 - Disponibilidad de roscones
+
+- **Identificador:** C03
+- **Fecha de solicitud:** 10/12/2026
+- **Responsable:** Miguel Angel Moya Gonzalez.
+- **Descripción del cambio:** Establecer un máximo de 200 roscones diarios entre el 29 de diciembre y el 6 de enero, ambos incluidos. El límite será común para todas sus variedades.
+- **Motivo de la solicitud:** Organizar la producción durante la campaña de Reyes.
+- **Requisitos afectados:** Disponibilidad y gestión de encargos.
+- **Tareas afectadas:** Calendario, catálogo y validación de cantidades.
+- **Impacto en el tiempo:** Requiere implementar y comprobar las restricciones de fechas y cantidades.
+- **Impacto en recursos o costes:** No se prevén costes adicionales.
+- **Impacto en el alcance del proyecto:** Se incorporan reglas de disponibilidad.
+- **Decisión:** Aprobado.
+- **Justificación de la decisión:** Evitar aceptar más encargos de los previstos para la producción diaria.
+- **Documentación que debe actualizarse:** Requisitos y registro de pruebas.
+- **Fecha de aplicación:** Pendiente.
+- **Comprobación posterior:** Pendiente de implementación.
+
+### 3.4. C04 - Disponibilidad de milhojas individuales
+
+- **Identificador:** C04
+- **Fecha de solicitud:** 10/12/2026
+- **Responsable:** Miguel Angel Moya Gonzalez.
+- **Descripción del cambio:** Establecer un límite de 100 milhojas individuales al día de lunes a jueves. Los viernes, sábados y domingos no tendrán límite establecido.
+- **Motivo de la solicitud:** Adaptar los encargos a la organización habitual del obrador.
+- **Requisitos afectados:** Disponibilidad y gestión de encargos.
+- **Tareas afectadas:** Calendario y validación de cantidades.
+- **Impacto en el tiempo:** Requiere desarrollar y comprobar los límites según el día de la semana.
+- **Impacto en recursos o costes:** No se prevén costes adicionales.
+- **Impacto en el alcance del proyecto:** Se incorporan reglas de disponibilidad según el día.
+- **Decisión:** Aprobado.
+- **Justificación de la decisión:** Durante el fin de semana el obrador se prepara para una mayor producción.
+- **Documentación que debe actualizarse:** Requisitos y registro de pruebas.
+- **Fecha de aplicación:** Pendiente.
+- **Comprobación posterior:** Pendiente de implementación.
+
+### 3.5. C05 - Tartas de milhojas
+
+- **Identificador:** C05
+- **Fecha de solicitud:** 10/12/2026
+- **Responsable:** Miguel Angel Moya Gonzalez.
+- **Descripción del cambio:** Incorporar tartas de milhojas para 8, 10, 12, 15 y 20 personas, sin descontar sus raciones del límite de milhojas individuales.
+- **Motivo de la solicitud:** Representar los formatos de venta habituales de la pastelería.
+- **Requisitos afectados:** Catálogo y formulario de encargos.
+- **Tareas afectadas:** Diseño del formulario, catálogo y gestión de productos.
+- **Impacto en el tiempo:** Requiere incorporar las opciones de tamaño al formulario.
+- **Impacto en recursos o costes:** No se prevén costes adicionales.
+- **Impacto en el alcance del proyecto:** Se amplían las opciones de encargo del producto.
+- **Decisión:** Aprobado.
+- **Justificación de la decisión:** Las tartas se encargan con menor frecuencia y no necesitan compartir el límite de las milhojas individuales.
+- **Documentación que debe actualizarse:** Requisitos, catálogo y pruebas.
+- **Fecha de aplicación:** Pendiente.
+- **Comprobación posterior:** Pendiente de implementación.
 
 ## 4. Ejemplo de utilización (simulado)
 
@@ -82,4 +176,14 @@ El historial de GitHub permitirá consultar las actualizaciones realizadas en es
 
 ## 6. Estado actual
 
-Actualmente no se han registrado solicitudes de cambio reales mediante este procedimiento. La plantilla queda preparada para utilizarse durante las siguientes fases de DulceReserva.
+Durante la Fase 5 se han registrado cinco cambios reales
+relacionados con el alcance, el diseño y las reglas de
+disponibilidad de DulceReserva.
+
+Los cambios han sido aprobados por el responsable del
+proyecto y se incorporarán progresivamente durante el
+desarrollo.
+
+Las comprobaciones se realizarán una vez implementado
+cada cambio y sus resultados quedarán registrados en
+la documentación correspondiente.

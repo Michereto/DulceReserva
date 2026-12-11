@@ -1,3 +1,4 @@
+
 # Registro de cambios - DulceReserva
 
 Este documento se utilizará para registrar y controlar las modificaciones que puedan surgir durante el desarrollo de DulceReserva.
@@ -78,7 +79,17 @@ Cuando se proponga una modificación, se seguirán estos pasos:
 - **Justificación de la decisión:** Facilita la navegación y la adaptación a diferentes tamaños de pantalla mediante Bootstrap.
 - **Documentación que debe actualizarse:** Diseño y prototipo.
 - **Fecha de aplicación:** 10/12/2026, en index.html.
-- **Comprobación posterior:** Menú incorporado en la página de inicio. Pendiente de incorporarlo y comprobarlo en las demás pantallas.
+- **Comprobación posterior:** El 11/12/2026 se comprobó visualmente que el menú superior se adapta correctamente al reducir el tamaño de la ventana del navegador. Los enlaces de navegación se sustituyen por un botón de menú en pantallas pequeñas. Queda pendiente comprobar el funcionamiento del menú desplegable y verificar la navegación en las demás pantallas.
+
+**Evidencias:**
+
+**Vista de escritorio:**
+
+![Menú en escritorio](evidencias/F5A-inicio-escritorio.PNG)
+
+**Vista responsive:**
+
+![Menú responsive](evidencias/F5A-inicio-responsive-01.PNG)
 
 ### 3.3. C03 - Disponibilidad de roscones
 
@@ -176,14 +187,14 @@ El historial de GitHub permitirá consultar las actualizaciones realizadas en es
 
 ## 6. Estado actual
 
-Durante la Fase 5 se han registrado cinco cambios reales
-relacionados con el alcance, el diseño y las reglas de
-disponibilidad de DulceReserva.
+A fecha de 11/12/2026 se han registrado cinco cambios reales durante la Fase 5, relacionados con el alcance, el diseño y las reglas de disponibilidad de DulceReserva.
 
-Los cambios han sido aprobados por el responsable del
-proyecto y se incorporarán progresivamente durante el
-desarrollo.
+Todos los cambios han sido aprobados por el responsable del proyecto.
 
-Las comprobaciones se realizarán una vez implementado
-cada cambio y sus resultados quedarán registrados en
-la documentación correspondiente.
+El cambio C02 se ha aplicado en la página de inicio y se ha comprobado visualmente su adaptación tanto en escritorio como en una ventana de tamaño reducido.
+
+Queda pendiente completar las comprobaciones del menú y verificar su funcionamiento en las demás pantallas.
+
+Los cambios C01, C03, C04 y C05 se incorporarán progresivamente durante el desarrollo.
+
+Las comprobaciones y sus evidencias quedarán registradas en la documentación correspondiente.

@@ -83,3 +83,48 @@ h3 {
 .pie-pagina a:hover {
     color: var(--color-acento);
 }
+
+/* Imágenes del carrusel */
+
+#carruselProductos .carousel-item img {
+    height: 350px;
+    object-fit: contain;
+}
+
+/* Botones principales */
+
+.btn-primary {
+    background-color: var(--color-principal);
+    border-color: var(--color-principal);
+    border-radius: 8px;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secundario);
+    border-color: var(--color-secundario);
+}
+
+/* Botones secundarios */
+
+.btn-outline-secondary {
+    color: var(--color-principal);
+    border-color: var(--color-principal);
+    border-radius: 8px;
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--color-principal);
+    border-color: var(--color-principal);
+    color: white;
+}
+
+/* Tarjetas de funcionalidades */
+
+.card {
+    border-color: var(--color-acento);
+    border-radius: 8px;
+}
+
+.card-title {
+    color: var(--color-principal);
+}

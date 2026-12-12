@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DulceReserva - Nuevo encargo</title>
+
+    <!-- Hojas de estilos -->
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Menú de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark menu-principal">
+        <div class="container">
+
+            <a class="navbar-brand" href="index.html">
+                <img src="img/logo.svg" alt="Logotipo de DulceReserva"
+                    width="40" height="40" class="me-2">
+                DulceReserva
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="reserva.html"
+                            aria-current="page">Nuevo encargo</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="encargos.html">Encargos</a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container mt-5">
+
+        <!-- Ruta de navegación -->
+        <nav aria-label="Ruta de navegación">
+            <ol class="breadcrumb">
+
+                <li class="breadcrumb-item">
+                    <a href="index.html">Inicio</a>
+                </li>
+
+                <li class="breadcrumb-item active" aria-current="page">
+                    Nuevo encargo
+                </li>
+
+            </ol>
+        </nav>
+
+        <h1>Nuevo encargo</h1>
+
+        <p>Introduce los datos del cliente y del producto solicitado.</p>
+
+        <div class="row g-4">
+
+            <!-- Formulario de nuevo encargo -->
+            <div class="col-12 col-lg-7">
+
+                <div class="card h-100">
+                    <div class="card-body">
+
+                        <form action="confirmacion.html" method="get">
+
+                            <!-- Datos del cliente -->
+                            <h2 class="mb-3">Datos del cliente</h2>
+
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">
+                                    Nombre y apellidos
+                                </label>
+
+                                <input type="text" class="form-control"
+                                    id="nombre" name="nombre"
+                                    placeholder="Nombre y apellidos del cliente"
+                                    required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="telefono" class="form-label">
+                                    Teléfono
+                                </label>
+
+                                <input type="tel" class="form-control"
+                                    id="telefono" name="telefono"
+                                    placeholder="Teléfono de contacto"
+                                    required>
+                            </div>
+
+                            <hr>
+
+                            <!-- Datos del encargo -->
+                            <h2 class="mb-3">Datos del encargo</h2>
+
+                            <div class="row">
+
+                                <!-- Producto -->
+                                <div class="col-12 col-md-6 mb-3">
+
+                                    <label for="producto" class="form-label">
+                                        Producto
+                                    </label>
+
+                                    <select class="form-select"
+                                        id="producto" name="producto" required>
+
+                                        <option value="" selected disabled>
+                                            Selecciona un producto
+                                        </option>
+
+                                        <option value="milhojas">
+                                            Milhojas individuales
+                                        </option>
+
+                                        <option value="roscon">
+                                            Roscón de Reyes
+                                        </option>
+
+                                        <option value="tarta_milhojas">
+                                            Tarta de milhojas
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <!-- Variedad o formato -->
+                                <div class="col-12 col-md-6 mb-3">
+
+                                    <label for="variedad" class="form-label">
+                                        Variedad / formato
+                                    </label>
+
+                                    <select class="form-select"
+                                        id="variedad" name="variedad" required>
+
+                                        <option value="" selected disabled>
+                                            Selecciona una opción
+                                        </option>
+
+                                        <option value="sin_variedad">
+                                            Sin variedad
+                                        </option>
+
+                                        <optgroup label="Roscones">
+                                            <option value="normal">Normal</option>
+                                            <option value="crema">Crema</option>
+                                            <option value="nata">Nata</option>
+                                            <option value="trufa">Trufa</option>
+                                        </optgroup>
+
+                                        <optgroup label="Tartas de milhojas">
+                                            <option value="8">8 personas</option>
+                                            <option value="10">10 personas</option>
+                                            <option value="12">12 personas</option>
+                                            <option value="15">15 personas</option>
+                                            <option value="20">20 personas</option>
+                                        </optgroup>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+
+                                <!-- Cantidad -->
+                                <div class="col-12 col-md-3 mb-3">
+
+                                    <label for="cantidad" class="form-label">
+                                        Cantidad
+                                    </label>
+
+                                    <input type="number" class="form-control"
+                                        id="cantidad" name="cantidad"
+                                        min="1" value="1" required>
+
+                                </div>
+
+                                <!-- Fecha de recogida -->
+                                <div class="col-12 col-md-5 mb-3">
+
+                                    <label for="fecha" class="form-label">
+                                        Fecha de recogida
+                                    </label>
+
+                                    <input type="date" class="form-control"
+                                        id="fecha" name="fecha" required>
+
+                                </div>
+
+                                <!-- Hora de recogida -->
+                                <div class="col-12 col-md-4 mb-3">
+
+                                    <label for="hora" class="form-label">
+                                        Hora de recogida
+                                    </label>
+
+                                    <input type="time" class="form-control"
+                                        id="hora" name="hora"
+                                        min="07:30" max="21:00" required>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Observaciones -->
+                            <div class="mb-3">
+
+                                <label for="observaciones" class="form-label">
+                                    Observaciones
+                                </label>
+
+                                <textarea class="form-control"
+                                    id="observaciones" name="observaciones"
+                                    rows="3"
+                                    placeholder="Indicaciones especiales del encargo"></textarea>
+
+                            </div>
+
+                            <!-- Botones del formulario -->
+                            <button type="submit" class="btn btn-primary">
+                                Continuar
+                            </button>
+
+                            <a href="index.html" class="btn btn-outline-secondary">
+                                Cancelar
+                            </a>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Calendario de disponibilidad -->
+            <div class="col-12 col-lg-5">
+
+                <div class="card h-100">
+                    <div class="card-body">
+
+                        <h2 class="text-center mb-4">Disponibilidad</h2>
+
+                        <!-- Espacio reservado para el calendario -->
+                        <div id="calendario"
+                            class="border rounded p-5 text-center mb-4">
+
+                            <h3>Calendario de disponibilidad</h3>
+
+                            <p class="mb-0">
+                                Disponible en la Fase 5B.
+                            </p>
+
+                        </div>
+
+                        <p>
+                            Consulta la disponibilidad de los productos
+                            antes de registrar un encargo.
+                        </p>
+
+                        <p>
+                            <strong>Horario de recogida:</strong>
+                            de 07:30 a 21:00.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina mt-5 py-4">
+        <div class="container">
+            <div class="row">
+
+                <!-- Información del proyecto -->
+                <div class="col-12 col-md-4 mb-3">
+                    <img src="img/logo.svg" alt="Logotipo de DulceReserva"
+                        width="40" height="40">
+                    <p class="fw-bold">DulceReserva</p>
+                    <p>Gestión de encargos de pastelería.</p>
+                </div>
+
+                <!-- Enlaces de navegación -->
+                <div class="col-12 col-md-4 mb-3">
+                    <p class="fw-bold">Navegación</p>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="reserva.html">Nuevo encargo</a></li>
+                        <li><a href="encargos.html">Encargos</a></li>
+                    </ul>
+                </div>
+
+                <!-- Redes sociales -->
+                <div class="col-12 col-md-4 mb-3">
+                    <p class="fw-bold">Redes sociales</p>
+
+                    <img src="icons/instagram.svg"
+                        alt="Instagram" width="24" height="24" class="me-3">
+
+                    <img src="icons/facebook.svg"
+                        alt="Facebook" width="24" height="24">
+                </div>
+
+            </div>
+
+            <hr>
+
+            <p class="text-center mb-0">
+                &copy; 2026 DulceReserva - Proyecto Intermodular DAW
+            </p>
+        </div>
+    </footer>
+
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

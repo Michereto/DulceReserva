@@ -124,8 +124,14 @@ Se da por cerrada la incidencia.
 
 ## 6. Estado actual
 
-A fecha de 11/12/2026 se han registrado cinco incidencias durante el desarrollo de DulceReserva.
+A fecha de 12/12/2026 se han registrado cinco incidencias durante el desarrollo de DulceReserva.
 
 Todas las incidencias han sido solucionadas y comprobadas.
+
+Durante la sesión del 12/12/2026 se ha desarrollado la pantalla reserva.html y se han realizado 15 pruebas de validación, navegación, adaptación responsive y funcionamiento offline.
+
+Todas las pruebas se han superado correctamente, sin detectar nuevas incidencias.
+
+Los ajustes visuales realizados en el formulario corresponden a la aplicación de la guía de estilos del proyecto.
 
 No quedan incidencias abiertas en el registro.

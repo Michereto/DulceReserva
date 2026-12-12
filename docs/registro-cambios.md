@@ -1,4 +1,3 @@
-
 # Registro de cambios - DulceReserva
 
 Este documento se utilizará para registrar y controlar las modificaciones que puedan surgir durante el desarrollo de DulceReserva.
@@ -78,8 +77,8 @@ Cuando se proponga una modificación, se seguirán estos pasos:
 - **Decisión:** Aprobado.
 - **Justificación de la decisión:** Facilita la navegación y la adaptación a diferentes tamaños de pantalla mediante Bootstrap.
 - **Documentación que debe actualizarse:** Diseño y prototipo.
-- **Fecha de aplicación:** 10/12/2026, en index.html.
-- **Comprobación posterior:** El 11/12/2026 se comprobó visualmente que el menú superior se adapta correctamente al reducir el tamaño de la ventana del navegador. Los enlaces de navegación se sustituyen por un botón de menú en pantallas pequeñas. Queda pendiente comprobar el funcionamiento del menú desplegable y verificar la navegación en las demás pantallas.
+- **Fecha de aplicación:** 10/12/2026 en index.html y 12/12/2026 en reserva.html.
+- **Comprobación posterior:** Se ha comprobado el funcionamiento del menú superior en index.html y reserva.html, tanto en escritorio como en dispositivos móviles. El menú hamburguesa se abre y se cierra correctamente. Queda pendiente comprobar su funcionamiento en encargos.html y confirmacion.html.
 
 **Evidencias:**
 
@@ -90,6 +89,14 @@ Cuando se proponga una modificación, se seguirán estos pasos:
 **Vista responsive:**
 
 ![Menú responsive](evidencias/F5A-inicio-responsive-01.PNG)
+
+**Vista de escritorio del formulario:**
+
+![Menú en reserva.html](evidencias/F5A-reserva-escritorio-01.PNG)
+
+**Vista responsive del formulario:**
+
+![Menú responsive en reserva.html](evidencias/F5A-reserva-responsive-01.PNG)
 
 ### 3.3. C03 - Disponibilidad de roscones
 
@@ -142,8 +149,12 @@ Cuando se proponga una modificación, se seguirán estos pasos:
 - **Decisión:** Aprobado.
 - **Justificación de la decisión:** Las tartas se encargan con menor frecuencia y no necesitan compartir el límite de las milhojas individuales.
 - **Documentación que debe actualizarse:** Requisitos, catálogo y pruebas.
-- **Fecha de aplicación:** Pendiente.
-- **Comprobación posterior:** Pendiente de implementación.
+- **Fecha de aplicación:** 12/12/2026. Implementación parcial en reserva.html.
+- **Comprobación posterior:** Se han incorporado al formulario las opciones de tartas de milhojas para 8, 10, 12, 15 y 20 personas. Queda pendiente relacionar dinámicamente los productos con sus formatos y comprobar las reglas de disponibilidad.
+
+**Evidencia:**
+
+[Formulario de nuevos encargos](evidencias/F5A-reserva-escritorio-02.PNG)
 
 ## 4. Ejemplo de utilización (simulado)
 
@@ -187,14 +198,16 @@ El historial de GitHub permitirá consultar las actualizaciones realizadas en es
 
 ## 6. Estado actual
 
-A fecha de 11/12/2026 se han registrado cinco cambios reales durante la Fase 5, relacionados con el alcance, el diseño y las reglas de disponibilidad de DulceReserva.
+A fecha de 12/12/2026 se han registrado cinco cambios reales durante la Fase 5, relacionados con el alcance, el diseño y las reglas de disponibilidad de DulceReserva.
 
 Todos los cambios han sido aprobados por el responsable del proyecto.
 
-El cambio C02 se ha aplicado en la página de inicio y se ha comprobado visualmente su adaptación tanto en escritorio como en una ventana de tamaño reducido.
+El cambio C02 se ha aplicado en index.html y reserva.html. Se ha comprobado su adaptación responsive y el funcionamiento del menú desplegable.
 
-Queda pendiente completar las comprobaciones del menú y verificar su funcionamiento en las demás pantallas.
+El cambio C05 se ha aplicado parcialmente mediante la incorporación de los formatos de tartas de milhojas al formulario de nuevos encargos.
 
-Los cambios C01, C03, C04 y C05 se incorporarán progresivamente durante el desarrollo.
+Los cambios C01, C03 y C04 permanecen pendientes de implementación completa.
+
+No se han registrado nuevas solicitudes de cambio durante la sesión del 12/12/2026.
 
 Las comprobaciones y sus evidencias quedarán registradas en la documentación correspondiente.

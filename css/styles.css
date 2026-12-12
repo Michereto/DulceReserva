@@ -1,3 +1,4 @@
+
 /* Fuentes locales del proyecto */
 
 @font-face {
@@ -27,6 +28,10 @@
     --color-acento: #D9B68D;
     --color-fondo: #F7EDE2;
     --color-texto: #333333;
+    --color-borde-campo: #C9B9AA;
+    --color-campo-deshabilitado: #E8E3DE;
+    --color-boton-deshabilitado: #D6D0CA;
+    --color-texto-deshabilitado: #77716C;
 }
 
 
@@ -38,6 +43,7 @@ body {
     background-color: var(--color-fondo);
     color: var(--color-texto);
 }
+
 
 /* Estilos de los encabezados */
 
@@ -62,11 +68,13 @@ h3 {
     color: var(--color-principal);
 }
 
+
 /* Menú de navegación */
 
 .menu-principal {
     background-color: var(--color-principal);
 }
+
 
 /* Pie de página */
 
@@ -84,12 +92,14 @@ h3 {
     color: var(--color-acento);
 }
 
+
 /* Imágenes del carrusel */
 
 #carruselProductos .carousel-item img {
     height: 350px;
     object-fit: contain;
 }
+
 
 /* Botones principales */
 
@@ -103,6 +113,7 @@ h3 {
     background-color: var(--color-secundario);
     border-color: var(--color-secundario);
 }
+
 
 /* Botones secundarios */
 
@@ -118,7 +129,29 @@ h3 {
     color: white;
 }
 
-/* Tarjetas de funcionalidades */
+
+/* Botones seleccionados mediante teclado */
+
+.btn-primary:focus-visible,
+.btn-outline-secondary:focus-visible {
+    outline: 2px solid var(--color-principal);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+
+/* Botones deshabilitados */
+
+.btn-primary:disabled,
+.btn-outline-secondary:disabled {
+    background-color: var(--color-boton-deshabilitado);
+    border-color: var(--color-boton-deshabilitado);
+    color: var(--color-texto-deshabilitado);
+    opacity: 1;
+}
+
+
+/* Tarjetas */
 
 .card {
     border-color: var(--color-acento);
@@ -127,4 +160,63 @@ h3 {
 
 .card-title {
     color: var(--color-principal);
+}
+
+
+/* Ruta de navegación - Breadcrumb */
+
+.breadcrumb-item a {
+    color: var(--color-principal);
+}
+
+.breadcrumb-item a:hover {
+    color: var(--color-secundario);
+}
+
+.breadcrumb-item.active {
+    color: var(--color-texto);
+}
+
+
+/* Campos de los formularios */
+
+.form-control,
+.form-select {
+    background-color: white;
+    color: var(--color-texto);
+    border-color: var(--color-borde-campo);
+    border-radius: 8px;
+}
+
+
+/* Campos seleccionados */
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--color-principal);
+    box-shadow: 0 0 0 1px var(--color-principal);
+}
+
+
+/* Campos deshabilitados */
+
+.form-control:disabled,
+.form-select:disabled {
+    background-color: var(--color-campo-deshabilitado);
+    color: var(--color-texto-deshabilitado);
+}
+
+
+/* Etiquetas de los formularios */
+
+.form-label {
+    color: var(--color-texto);
+}
+
+
+/* Espacio reservado para el calendario */
+
+#calendario {
+    background-color: var(--color-fondo);
+    border-color: var(--color-borde-campo) !important;
 }

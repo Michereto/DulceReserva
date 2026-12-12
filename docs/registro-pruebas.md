@@ -1,4 +1,3 @@
-
 # Registro de pruebas - DulceReserva
 
 Este documento recoge las pruebas previstas y realizadas para comprobar que DulceReserva cumple sus requisitos principales.
@@ -33,6 +32,7 @@ Para realizar cada prueba se seguirá este procedimiento:
 | Visual | Comprobar la aplicación de la guía de estilos | Después de desarrollar cada pantalla |
 | Responsive | Comprobar la adaptación a diferentes tamaños de pantalla | Después de maquetar cada pantalla |
 | Navegación | Comprobar los enlaces y botones de navegación | Después de incorporar los elementos de navegación |
+| Usabilidad | Comprobar el manejo de controles y el foco visible | Después de incorporar los controles de cada pantalla |
 | Validación | Comprobar los campos obligatorios y las restricciones de los formularios | Después de implementar cada formulario |
 | Funcionamiento offline | Comprobar que los recursos locales funcionan sin conexión a Internet | Durante la Fase 5A y antes de la entrega |
 | Funcional | Comprobar el funcionamiento de las funcionalidades principales | Después de implementar cada funcionalidad |
@@ -171,6 +171,94 @@ El calendario se desarrollará mediante JavaScript durante la Fase 5B.
 
 El envío del formulario mediante GET es provisional y únicamente se utilizará con datos ficticios durante las pruebas de la interfaz.
 
+### 4.4. Fase 5A - Listado de encargos
+
+**Fecha de ejecución:** 12/12/2026.
+
+**Archivo comprobado:** encargos.html.
+
+Se utilizan seis encargos ficticios. Las pruebas responsive se realizan en la vista móvil del navegador.
+
+#### Pruebas visuales
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F5A-P23 | Visual | Comprobar los cuatro estados | Etiquetas legibles con los colores previstos | Los cuatro estados se distinguen | Superada |
+| F5A-P24 | Visual | Comprobar la cabecera | Fondo chocolate | Cabecera chocolate | Superada |
+| F5A-P25 | Visual | Pasar el ratón sobre las filas | Resaltado crema | Resaltado correcto | Superada |
+| F5A-P26 | Visual | Comprobar la paginación | Colores de la guía | Paginación sin azul | Superada |
+| F5A-P27 | Visual | Pulsar los botones | Mantener la paleta | Sin color azul tras corregir INC-06 | Superada |
+| F5A-P28 | Visual | Comprobar botones deshabilitados | Color gris | Color gris correcto | Superada |
+
+#### Pruebas de navegación y usabilidad
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F5A-P29 | Navegación | Pulsar Nuevo encargo | Abrir reserva.html | Se abre reserva.html | Superada |
+| F5A-P30 | Usabilidad | Rellenar y limpiar los cuatro filtros | Restablecer valores iniciales | Filtros restablecidos | Superada |
+| F5A-P31 | Navegación | Pulsar Inicio en breadcrumb | Abrir index.html | Se abre index.html | Superada |
+| F5A-P32 | Navegación | Comprobar los tres enlaces del menú | Abrir las páginas correspondientes | Enlaces correctos | Superada |
+| F5A-P33 | Usabilidad | Pulsar Editar en encargos recogidos y cancelados | Impedir la pulsación | Botones deshabilitados | Superada |
+| F5A-P34 | Usabilidad | Recorrer controles con Tab | Foco visible | Foco visible | Superada |
+
+#### Pruebas responsive y funcionamiento offline
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F5A-P35 | Navegación | Abrir y cerrar menú hamburguesa | Menú operativo | Menú correcto | Superada |
+| F5A-P36 | Responsive | Comprobar título y Nuevo encargo | Adaptación al ancho | Distribución correcta | Superada |
+| F5A-P37 | Responsive | Comprobar los cuatro filtros | Campos apilados | Campos uno debajo de otro | Superada |
+| F5A-P38 | Responsive | Comprobar Buscar y Limpiar filtros | Botones visibles | Ambos visibles | Superada |
+| F5A-P39 | Responsive | Arrastrar sobre la tabla | Desplazamiento horizontal interno | Se pueden consultar todas las columnas | Superada |
+| F5A-P40 | Responsive | Desplazar tabla hasta estados y acciones | Elementos visibles | Estados y botones visibles | Superada |
+| F5A-P41 | Responsive | Comprobar paginación | Adaptación al ancho | Paginación adaptada | Superada |
+| F5A-P42 | Responsive | Comprobar ancho de página | Sin desplazamiento horizontal general | Sin desplazamiento general | Superada |
+| F5A-P43 | Responsive | Comprobar pie de página | Adaptación correcta | Pie adaptado | Superada |
+| F5A-P44 | Offline | Abrir sin conexión | Recursos locales operativos | Página operativa | Superada |
+
+#### Comprobaciones de la corrección táctil (INC-07)
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F5A-P45 | Regresión | Pulsar una fila en móvil tras la corrección | Sin resaltado persistente | No permanece resaltada | Superada |
+| F5A-P46 | Regresión | Desplazar tabla en móvil tras la corrección | Mantener desplazamiento | Desplazamiento correcto | Superada |
+| F5A-P47 | Regresión | Pasar el ratón sobre filas en escritorio | Mantener resaltado crema | Resaltado correcto | Superada |
+
+#### Evidencias del listado
+
+- [Escritorio: título y filtros](evidencias/F5A-encargos-escritorio-01.PNG)
+- [Escritorio: tabla y paginación](evidencias/F5A-encargos-escritorio-02.PNG)
+- [Móvil: menú y filtros](evidencias/F5A-encargos-responsive-01.PNG)
+- [Móvil: tabla y paginación](evidencias/F5A-encargos-responsive-02.PNG)
+- [Móvil: tabla desplazada](evidencias/F5A-encargos-responsive-03.PNG)
+
+#### Resultado y observaciones
+
+Se han superado las 22 pruebas previstas y las tres comprobaciones adicionales de la corrección táctil. Durante el desarrollo se detectó el color azul al pulsar botones (INC-06) y el resaltado persistente de filas en móvil (INC-07). Ambos problemas se corrigieron y se comprobó el resultado. Los identificadores se incorporarán al registro de incidencias.
+
+El desplazamiento horizontal dentro de la tabla es intencionado y permite consultar todas las columnas. No se considera una incidencia.
+
+Los filtros de búsqueda, las acciones Ver y Editar y la paginación son demostrativos. Limpiar filtros funciona mediante HTML. La desactivación de Editar en encargos recogidos y cancelados representa una propuesta de interfaz, no una regla de permisos implementada. No existe todavía gestión real de encargos ni conexión a la base de datos.
+
+### 4.5. Pruebas de regresión de las pantallas anteriores
+
+**Fecha de ejecución:** 12/12/2026.
+
+Tras modificar styles.css se comprueba que las pantallas anteriores mantienen su diseño y comportamiento.
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F5A-P48 | Regresión | Comprobar menú y pie de index.html | Mantener diseño | Diseño correcto | Superada |
+| F5A-P49 | Regresión | Utilizar carrusel de index.html | Funcionamiento correcto | Carrusel operativo | Superada |
+| F5A-P50 | Regresión | Comprobar botones de index.html | Mantener colores | Colores correctos | Superada |
+| F5A-P51 | Regresión | Pulsar enlaces a Nuevo encargo y Encargos en index.html | Abrir páginas correspondientes | Enlaces correctos | Superada |
+| F5A-P52 | Regresión | Comprobar campos de reserva.html | Mantener estilos | Estilos correctos | Superada |
+| F5A-P53 | Regresión | Pulsar Continuar y Cancelar en reserva.html | Sin azul al pulsar | Colores correctos | Superada |
+| F5A-P54 | Regresión | Comprobar campos obligatorios de reserva.html | Mantener validaciones | Validaciones correctas | Superada |
+| F5A-P55 | Regresión | Comprobar formulario y calendario en móvil | Mantener distribución responsive | Distribución correcta | Superada |
+
+**Resultado:** 8 de 8 pruebas superadas. No se han detectado nuevos problemas. No se han guardado capturas adicionales específicas de estas pruebas.
+
 ## 5. Gestión de errores
 
 Cuando una prueba no alcance el resultado esperado, se registrará el problema en el documento registro-incidencias.md y, cuando corresponda, en GitHub Issues, indicando los pasos necesarios para reproducirlo.
@@ -189,9 +277,12 @@ No se utilizarán datos personales de clientes reales en las pruebas ni en las e
 |---|---|---|---|
 | index.html | 7 | 7 | 0 |
 | reserva.html | 15 | 15 | 0 |
-| encargos.html | 0 | 0 | 0 |
+| encargos.html (incluye 3 comprobaciones de corrección) | 25 | 25 | 0 |
 | confirmacion.html | 0 | 0 | 0 |
-| Total | 22 | 22 | 0 |
+| Regresión de index.html y reserva.html | 8 | 8 | 0 |
+| Total | 55 | 55 | 0 |
+
+La tabla recoge los resultados finales tras las correcciones, no el número de intentos fallidos durante el desarrollo. Las incidencias INC-06 e INC-07 se documentarán por separado.
 
 Las pruebas realizadas hasta el momento corresponden a la maquetación, navegación, validaciones HTML, adaptación responsive y funcionamiento offline de la Fase 5A.
 

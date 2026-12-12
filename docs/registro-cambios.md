@@ -77,8 +77,9 @@ Cuando se proponga una modificación, se seguirán estos pasos:
 - **Decisión:** Aprobado.
 - **Justificación de la decisión:** Facilita la navegación y la adaptación a diferentes tamaños de pantalla mediante Bootstrap.
 - **Documentación que debe actualizarse:** Diseño y prototipo.
-- **Fecha de aplicación:** 10/12/2026 en index.html y 12/12/2026 en reserva.html.
-- **Comprobación posterior:** Se ha comprobado el funcionamiento del menú superior en index.html y reserva.html, tanto en escritorio como en dispositivos móviles. El menú hamburguesa se abre y se cierra correctamente. Queda pendiente comprobar su funcionamiento en encargos.html y confirmacion.html.
+- **Fecha de aplicación:** 10/12/2026 en index.html y 12/12/2026 en reserva.html y encargos.html.
+- **Comprobación posterior:** Se ha comprobado el funcionamiento del menú superior en index.html, reserva.html y encargos.html, tanto en escritorio como en dispositivos móviles. El menú hamburguesa se abre y se cierra correctamente. Queda pendiente incorporar y comprobar el menú en confirmacion.html.
+
 
 **Evidencias:**
 
@@ -97,6 +98,15 @@ Cuando se proponga una modificación, se seguirán estos pasos:
 **Vista responsive del formulario:**
 
 ![Menú responsive en reserva.html](evidencias/F5A-reserva-responsive-01.PNG)
+
+**Vista de escritorio del listado:**
+
+![Menú en encargos.html](evidencias/F5A-encargos-escritorio-01.PNG)
+
+**Vista responsive del listado:**
+
+![Menú responsive en encargos.html](evidencias/F5A-encargos-responsive-01.PNG)
+
 
 ### 3.3. C03 - Disponibilidad de roscones
 
@@ -149,12 +159,16 @@ Cuando se proponga una modificación, se seguirán estos pasos:
 - **Decisión:** Aprobado.
 - **Justificación de la decisión:** Las tartas se encargan con menor frecuencia y no necesitan compartir el límite de las milhojas individuales.
 - **Documentación que debe actualizarse:** Requisitos, catálogo y pruebas.
-- **Fecha de aplicación:** 12/12/2026. Implementación parcial en reserva.html.
-- **Comprobación posterior:** Se han incorporado al formulario las opciones de tartas de milhojas para 8, 10, 12, 15 y 20 personas. Queda pendiente relacionar dinámicamente los productos con sus formatos y comprobar las reglas de disponibilidad.
+- **Fecha de aplicación:** 12/12/2026. Implementación parcial en reserva.html y representación visual en encargos.html.
+- **Comprobación posterior:** Se han incorporado al formulario las opciones de tartas de milhojas para 8, 10, 12, 15 y 20 personas. En encargos.html se muestran ejemplos ficticios de tartas para 10 y 15 personas. Queda pendiente relacionar dinámicamente los productos con sus formatos y comprobar las reglas de disponibilidad.
+
 
 **Evidencia:**
 
 [Formulario de nuevos encargos](evidencias/F5A-reserva-escritorio-02.PNG)
+
+[Listado de encargos de ejemplo](evidencias/F5A-encargos-escritorio-02.PNG)
+
 
 ## 4. Ejemplo de utilización (simulado)
 
@@ -196,18 +210,23 @@ Los cambios aprobados se reflejarán en GitHub Projects y, cuando sea necesario,
 
 El historial de GitHub permitirá consultar las actualizaciones realizadas en este archivo.
 
+
 ## 6. Estado actual
+
+**Última actualización:** 12/12/2026.
 
 A fecha de 12/12/2026 se han registrado cinco cambios reales durante la Fase 5, relacionados con el alcance, el diseño y las reglas de disponibilidad de DulceReserva.
 
 Todos los cambios han sido aprobados por el responsable del proyecto.
 
-El cambio C02 se ha aplicado en index.html y reserva.html. Se ha comprobado su adaptación responsive y el funcionamiento del menú desplegable.
+El cambio C02 se ha aplicado en index.html, reserva.html y encargos.html. Se ha comprobado su adaptación responsive y el funcionamiento del menú desplegable. Queda pendiente su aplicación y comprobación en confirmacion.html.
 
-El cambio C05 se ha aplicado parcialmente mediante la incorporación de los formatos de tartas de milhojas al formulario de nuevos encargos.
+El cambio C05 se ha aplicado parcialmente mediante la incorporación de los formatos de tartas de milhojas al formulario de nuevos encargos y su representación mediante datos ficticios en el listado.
 
 Los cambios C01, C03 y C04 permanecen pendientes de implementación completa.
 
-No se han registrado nuevas solicitudes de cambio durante la sesión del 12/12/2026.
+No se han registrado nuevas solicitudes de cambio durante las dos sesiones del 12/12/2026.
 
-Las comprobaciones y sus evidencias quedarán registradas en la documentación correspondiente.
+Las correcciones visuales de los botones y del resaltado de las filas en dispositivos táctiles se han documentado como incidencias INC-06 e INC-07 en registro-incidencias.md.
+
+Las comprobaciones y sus evidencias quedan registradas en la documentación correspondiente.

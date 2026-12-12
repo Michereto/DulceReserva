@@ -32,6 +32,20 @@
     --color-campo-deshabilitado: #E8E3DE;
     --color-boton-deshabilitado: #D6D0CA;
     --color-texto-deshabilitado: #77716C;
+
+    /* Colores de los estados de encargos */
+
+    --color-pendiente-fondo: #FBE7B1;
+    --color-pendiente-texto: #795300;
+
+    --color-preparado-fondo: #D7E9FB;
+    --color-preparado-texto: #245785;
+
+    --color-recogido-fondo: #D6EBD8;
+    --color-recogido-texto: #25613C;
+
+    --color-cancelado-fondo: #F5C7C7;
+    --color-cancelado-texto: #8B3030;
 }
 
 
@@ -104,29 +118,41 @@ h3 {
 /* Botones principales */
 
 .btn-primary {
-    background-color: var(--color-principal);
-    border-color: var(--color-principal);
-    border-radius: 8px;
-}
+    --bs-btn-color: white;
+    --bs-btn-bg: var(--color-principal);
+    --bs-btn-border-color: var(--color-principal);
 
-.btn-primary:hover {
-    background-color: var(--color-secundario);
-    border-color: var(--color-secundario);
+    --bs-btn-hover-color: white;
+    --bs-btn-hover-bg: var(--color-secundario);
+    --bs-btn-hover-border-color: var(--color-secundario);
+
+    --bs-btn-active-color: white;
+    --bs-btn-active-bg: var(--color-principal);
+    --bs-btn-active-border-color: var(--color-principal);
+
+    --bs-btn-focus-shadow-rgb: 78, 44, 31;
+
+    border-radius: 8px;
 }
 
 
 /* Botones secundarios */
 
 .btn-outline-secondary {
-    color: var(--color-principal);
-    border-color: var(--color-principal);
-    border-radius: 8px;
-}
+    --bs-btn-color: var(--color-principal);
+    --bs-btn-border-color: var(--color-principal);
 
-.btn-outline-secondary:hover {
-    background-color: var(--color-principal);
-    border-color: var(--color-principal);
-    color: white;
+    --bs-btn-hover-color: white;
+    --bs-btn-hover-bg: var(--color-principal);
+    --bs-btn-hover-border-color: var(--color-principal);
+
+    --bs-btn-active-color: white;
+    --bs-btn-active-bg: var(--color-principal);
+    --bs-btn-active-border-color: var(--color-principal);
+
+    --bs-btn-focus-shadow-rgb: 78, 44, 31;
+
+    border-radius: 8px;
 }
 
 
@@ -219,4 +245,75 @@ h3 {
 #calendario {
     background-color: var(--color-fondo);
     border-color: var(--color-borde-campo) !important;
+}
+
+
+/* Tabla de encargos */
+
+.table {
+    --bs-table-color: var(--color-texto);
+    --bs-table-border-color: var(--color-borde-campo);
+    --bs-table-hover-bg: var(--color-fondo);
+    --bs-table-hover-color: var(--color-texto);
+}
+
+.table thead {
+    --bs-table-bg: var(--color-principal);
+    --bs-table-color: white;
+}
+
+
+/* Estados de los encargos */
+
+.estado-pendiente {
+    background-color: var(--color-pendiente-fondo);
+    color: var(--color-pendiente-texto);
+}
+
+.estado-preparado {
+    background-color: var(--color-preparado-fondo);
+    color: var(--color-preparado-texto);
+}
+
+.estado-recogido {
+    background-color: var(--color-recogido-fondo);
+    color: var(--color-recogido-texto);
+}
+
+.estado-cancelado {
+    background-color: var(--color-cancelado-fondo);
+    color: var(--color-cancelado-texto);
+}
+
+
+/* Paginación */
+
+.pagination {
+    --bs-pagination-color: var(--color-principal);
+    --bs-pagination-bg: white;
+    --bs-pagination-border-color: var(--color-borde-campo);
+
+    --bs-pagination-hover-color: white;
+    --bs-pagination-hover-bg: var(--color-secundario);
+    --bs-pagination-hover-border-color: var(--color-secundario);
+
+    --bs-pagination-focus-color: var(--color-principal);
+    --bs-pagination-focus-bg: var(--color-fondo);
+    --bs-pagination-focus-box-shadow: 0 0 0 2px var(--color-principal);
+
+    --bs-pagination-active-color: white;
+    --bs-pagination-active-bg: var(--color-principal);
+    --bs-pagination-active-border-color: var(--color-principal);
+
+    --bs-pagination-disabled-color: var(--color-texto-deshabilitado);
+    --bs-pagination-disabled-bg: var(--color-campo-deshabilitado);
+    --bs-pagination-disabled-border-color: var(--color-borde-campo);
+}
+
+/* Evitar el resaltado permanente de filas en dispositivos táctiles */
+
+@media (hover: none) {
+    .table-hover {
+        --bs-table-hover-bg: transparent;
+    }
 }

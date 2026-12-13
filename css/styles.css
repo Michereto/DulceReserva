@@ -249,3 +249,127 @@ h3 {
 .titulo-seccion {
     color: var(--color-principal);
 }
+
+/* Calendario de disponibilidad */
+
+#diasCalendario .dia-actual {
+    font-weight: bold;
+    outline: 2px solid var(--color-principal);
+    outline-offset: -2px;
+}
+
+/* Estados de disponibilidad del calendario */
+
+#diasCalendario .disponible {
+    --bs-table-bg: var(--color-recogido-fondo);
+    --bs-table-color: var(--color-recogido-texto);
+}
+
+#diasCalendario .limitado {
+    --bs-table-bg: var(--color-pendiente-fondo);
+    --bs-table-color: var(--color-pendiente-texto);
+}
+
+#diasCalendario .completo {
+    --bs-table-bg: var(--color-cancelado-fondo);
+    --bs-table-color: var(--color-cancelado-texto);
+}
+
+#diasCalendario .no-disponible {
+    --bs-table-bg: var(--color-campo-deshabilitado);
+    --bs-table-color: var(--color-texto);
+}
+
+/* Leyenda del calendario */
+
+.leyenda-calendario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    font-size: 14px;
+}
+
+.leyenda-calendario div {
+    padding: 6px;
+    border-radius: 4px;
+}
+
+.leyenda-disponible {
+    background-color: var(--color-recogido-fondo);
+    color: var(--color-recogido-texto);
+}
+
+.leyenda-limitado {
+    background-color: var(--color-pendiente-fondo);
+    color: var(--color-pendiente-texto);
+}
+
+.leyenda-completo {
+    background-color: var(--color-cancelado-fondo);
+    color: var(--color-cancelado-texto);
+}
+
+.leyenda-no-disponible {
+    background-color: var(--color-campo-deshabilitado);
+    color: var(--color-texto);
+}
+
+/* Día seleccionado del calendario */
+
+#diasCalendario .dia-seleccionado {
+    --bs-table-bg: var(--color-principal);
+    --bs-table-color: #FFFFFF;
+    font-weight: bold;
+}
+
+/* Detalle de disponibilidad */
+
+#detalleDisponibilidad:not(:empty) {
+    background-color: #FFFFFF;
+    border: 1px solid var(--color-borde-campo);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+#detalleDisponibilidad h3 {
+    font-size: 18px;
+    color: var(--color-principal);
+}
+
+#detalleDisponibilidad h4 {
+    font-size: 16px;
+    color: var(--color-principal);
+    font-weight: bold;
+}
+
+#detalleDisponibilidad ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+/* Avisos del calendario */
+
+#mensajeCalendario:not(:empty) {
+    background-color: var(--color-cancelado-fondo);
+    color: var(--color-cancelado-texto);
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Efecto hover del calendario */
+
+#diasCalendario .disponible,
+#diasCalendario .limitado {
+    cursor: pointer;
+}
+
+#diasCalendario .completo,
+#diasCalendario .no-disponible {
+    cursor: not-allowed;
+}
+
+#diasCalendario .dia-hover:not(.dia-seleccionado) {
+    --bs-table-bg: var(--color-acento);
+    --bs-table-color: var(--color-principal);
+}

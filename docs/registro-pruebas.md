@@ -61,9 +61,9 @@ Para realizar cada prueba se seguirá este procedimiento:
 |---|---|---|---|---|---|
 | P01 | Pendiente | Sin ejecutar | Pendiente | - | Pendiente de implementar el almacenamiento de encargos |
 | P02 | Pendiente | Sin ejecutar | Pendiente | - | Validación HTML básica comprobada en la Fase 5A |
-| P03 | Pendiente | Sin ejecutar | Pendiente | - | Pendiente de implementar la disponibilidad |
+| P03 | Pendiente | Sin ejecutar | Pendiente | - | Disponibilidad de milhojas comprobada con datos ficticios en F5B; pendiente validación real |
 | P04 | Pendiente | Sin ejecutar | Pendiente | - | Pendiente de implementar los permisos |
-| P05 | Pendiente | Sin ejecutar | Pendiente | - | Pendiente de implementar la previsión de producción |
+| P05 | Pendiente | Sin ejecutar | Pendiente | - | Previsión simulada comprobada en F5B; pendiente integración real |
 
 ### 4.2. Fase 5A - Página de inicio
 
@@ -297,6 +297,39 @@ Se revisaron las vistas de escritorio y móvil. La incorporación de las captura
 
 Se incorporaron enlaces de demostración a Instagram y Facebook y los ejemplos de estilo directo y externo del RA2.b. Se confirmó que la apariencia se mantiene. Los enlaces externos necesitan conexión, pero no son necesarios para visualizar el prototipo. La revisión de contraste fue visual, no una auditoría de accesibilidad.
 
+### 4.8. Fase 5B - Calendario de disponibilidad
+
+**Fecha de ejecución:** 13/12/2026.
+
+**Archivos comprobados:** reserva.html, css/styles.css, js/datos-prueba.js, js/calendario.js y js/delegacion_eventos.js.
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F5B-P01 | Funcional | Consultar enero y febrero y sus estados | Totales y estados según datos ficticios | 12 enero: 45; 13: 85; 14: 100; 15: 150 sin límite; febrero: 90 y 100. Estados correctos | Superada |
+| F5B-P02 | Funcional | Comprobar febrero 2028 y 2027, agosto 2027 y mes inicial | 29 y 28 días; inicio martes, lunes y domingo respectivamente; mes actual al cargar | Distribución y número de días correctos | Superada |
+| F5B-P03 | Navegación | Cambiar mes y año con selectores y flechas en ambos sentidos | Controles sincronizados y cambio de año correcto | Navegación correcta, incluido diciembre/enero | Superada |
+| F5B-P04 | Validación | Pulsar días completos, pasados y cierres simulados | Impedir selección y mostrar motivo | Bloqueos y avisos correctos | Superada |
+| F5B-P05 | Funcional | Seleccionar 12 y 13 de enero | Actualizar selección, fecha, consola y detalle | Selección y detalle correctos | Superada |
+| F5B-P06 | Funcional | Consultar previsión por franjas y días sin encargos | Sumas correctas sin duplicar límites de franja | 12 enero: 45 primera franja; 13: 50 primera y 35 última; 15: 150 segunda; 18: cero | Superada |
+| F5B-P07 | Funcional | Consultar 11 febrero con encargo cancelado | Excluir 100 unidades canceladas | Total cero | Superada |
+| F5B-P08 | Validación | Cambiar fecha manualmente, borrar y cambiar de mes | Sincronizar selección y rechazar fechas bloqueadas | Sincronización y avisos correctos | Superada |
+| F5B-P09 | Usabilidad | Pasar y retirar ratón en días disponibles, limitados, bloqueados y seleccionado; cambiar mes | Resaltar solo reservables no seleccionados | Hover correcto tras regenerar calendario | Superada |
+| F5B-P10 | Regresión | Limpiar mensajes temporales de consola | Mantener mensaje de selección y funcionamiento | Consola sin mensajes temporales; selección operativa | Superada |
+| F5B-P11 | Regresión | Cambiar producto y probar 14 enero con tarta y milhojas | Mostrar calendario solo para milhojas y no aplicar su límite a otros productos | Tarta admite fecha manual; milhojas bloqueadas; selección se limpia | Superada |
+| F5B-P12 | Responsive | Comprobar 1440, 768 y 375 px | Controles, tabla, leyenda y selección utilizables | Adaptación correcta en los tres tamaños | Superada |
+| F5B-P13 | Visual / regresión | Comprobar avisos y detalle vacíos | No mostrar cajas vacías | Cajas ocultas cuando no contienen información | Superada |
+
+**Resultado:** 13 bloques de pruebas superados, agrupando las comprobaciones realizadas durante el desarrollo.
+
+**Evidencias:**
+
+- [Calendario](evidencias/F5B-calendario-01.png)
+- [Disponibilidad](evidencias/F5B-disponibilidad-01.png)
+- [Bloqueo](evidencias/F5B-bloqueo-01.png)
+- [Responsive](evidencias/F5B-responsive-01.png)
+
+La corrección del bloqueo entre productos (INC-08) se verificó en F5B-P11. Los cierres son simulados. Solo se calcula disponibilidad de milhojas individuales con datos ficticios; no se valida la cantidad solicitada contra el saldo ni se guardan encargos. La validación definitiva corresponde al servidor.
+
 ## 5. Gestión de errores
 
 Cuando una prueba no alcance el resultado esperado, se registrará el problema en el documento registro-incidencias.md y, cuando corresponda, en GitHub Issues, indicando los pasos necesarios para reproducirlo.
@@ -319,12 +352,13 @@ No se utilizarán datos personales de clientes reales en las pruebas ni en las e
 | confirmacion.html | 8 | 8 | 0 |
 | Regresión de index.html y reserva.html | 8 | 8 | 0 |
 | Navegación completa y revisión final | 6 | 6 | 0 |
-| Total | 69 | 69 | 0 |
+| Total Fase 5A | 69 | 69 | 0 |
+| Fase 5B (bloques agrupados) | 13 | 13 | 0 |
 
-La tabla recoge los resultados finales tras las correcciones, no el número de intentos fallidos durante el desarrollo. Las incidencias INC-06 e INC-07 se documentarán por separado.
+La tabla recoge los resultados finales tras las correcciones, no el número de intentos fallidos durante el desarrollo. Las incidencias INC-06, INC-07 e INC-08 se documentan en registro-incidencias.md.
 
-Las pruebas realizadas hasta el momento corresponden a la maquetación, navegación, validaciones HTML, adaptación responsive y funcionamiento offline de la Fase 5A.
+Se han completado las comprobaciones de interfaz de Fase 5A y los 13 bloques funcionales de Fase 5B.
 
 Los cinco casos de prueba funcionales generales permanecen pendientes de ejecución completa.
 
-La revisión de la interfaz de la Fase 5A ha finalizado. Queda pendiente comprobar el ZIP de entrega una vez descomprimido. Los resultados de las siguientes fases se incorporarán progresivamente durante el desarrollo de DulceReserva.
+La Fase 5A fue entregada tras comprobar su ZIP descomprimido. Queda pendiente comprobar el ZIP definitivo de Fase 5B sin servidor y sin conexión.

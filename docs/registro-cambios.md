@@ -141,8 +141,8 @@ Cuando se proponga una modificación, se seguirán estos pasos:
 - **Decisión:** Aprobado.
 - **Justificación de la decisión:** Durante el fin de semana el obrador se prepara para una mayor producción.
 - **Documentación que debe actualizarse:** Requisitos y registro de pruebas.
-- **Fecha de aplicación:** Pendiente.
-- **Comprobación posterior:** Pendiente de implementación.
+- **Fecha de aplicación:** 13/12/2026, parcial (calendario JavaScript).
+- **Comprobación posterior:** F5B-P01, F5B-P04 y F5B-P11 superadas con datos ficticios. Pendiente validación de cantidad y servidor.
 
 ### 3.5. C05 - Tartas de milhojas
 
@@ -223,7 +223,9 @@ El cambio C02 se ha aplicado y verificado en las cuatro pantallas. Se ha comprob
 
 El cambio C05 se ha aplicado parcialmente mediante la incorporación de los formatos de tartas de milhojas al formulario de nuevos encargos y su representación mediante datos ficticios en el listado.
 
-Los cambios C01, C03 y C04 permanecen pendientes de implementación completa.
+La corrección INC-08 permite introducir fechas para tartas sin aplicar el límite de milhojas individuales (C05); sigue pendiente su validación definitiva.
+
+Los cambios C01 y C03 permanecen pendientes de implementación completa. C04 se ha aplicado parcialmente en Fase 5B: límite diario de 100 de lunes a jueves, aviso desde 80 y sin límite establecido de viernes a domingo. El calendario se activa solo para milhojas individuales; se ha corregido el bloqueo indebido de otros productos. Los cierres de prueba son simulados y no modifican las reglas reales del negocio. La validación definitiva queda pendiente.
 
 No se han registrado nuevas solicitudes de cambio durante las sesiones del 12/12/2026 y el cierre de la Fase 5A del 13/12/2026. Los ajustes de los enlaces a redes sociales y el ejemplo de estilo directo y externo corresponden al cumplimiento del enunciado, no a cambios de alcance.
 

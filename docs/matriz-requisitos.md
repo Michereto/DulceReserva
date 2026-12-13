@@ -15,12 +15,12 @@ Los requisitos se verificarán progresivamente conforme avance la implementació
 | R02 | Permisos de usuarios | Tienda puede gestionar encargos; obrador puede consultar y marcar como preparado, pero no modificar los datos del encargo | Intentar modificar un encargo desde el rol de obrador (P04) | Prueba de permisos y captura del resultado | Pendiente |
 | R03 | Registro de encargos | Los datos obligatorios del cliente y del pedido se guardan correctamente | Crear un encargo y consultar sus datos (P01). Navegación del formulario y confirmación estática comprobadas mediante F5A-P13, F5A-P56, F5A-P60 y F5A-P64 | [Formulario de nuevos encargos](evidencias/F5A-reserva-escritorio-01.PNG) | Parcialmente verificado |
 | R04 | Validación de formularios | No se permiten encargos sin los campos obligatorios o con datos inválidos | Enviar formularios incompletos o incorrectos (P02). Validaciones HTML comprobadas mediante F5A-P08 a F5A-P12 y F5A-P54 | [Campos obligatorios](evidencias/F5A-reserva-validacion-01.PNG) y [cantidad mínima](evidencias/F5A-reserva-validacion-02.PNG) | Parcialmente verificado |
-| R05 | Disponibilidad y capacidad | Se consultan los productos activos y se avisa cuando se supera la capacidad configurada | Registrar un encargo en una franja con sobrecarga (P03) y comprobar las reglas aprobadas en C03 y C04 | Captura del aviso y registro de prueba | Pendiente |
+| R05 | Disponibilidad y capacidad | Se consultan los productos activos y se avisa cuando se supera la capacidad configurada | F5B-P01, P04, P11: capacidad simulada de milhojas; P03 general pendiente | [Evidencia F5B](evidencias/F5B-bloqueo-01.png) | Parcialmente verificado |
 | R06 | Gestión de encargos | Tienda puede buscar, modificar y cancelar encargos | Realizar cada operación y comprobar los cambios. Interfaz de gestión comprobada mediante F5A-P29, F5A-P30, F5A-P33 y F5A-P40 | [Filtros de encargos](evidencias/F5A-encargos-escritorio-01.PNG) y [listado de encargos](evidencias/F5A-encargos-escritorio-02.PNG) | Parcialmente verificado |
 | R07 | Estados de encargos | Se gestionan correctamente los estados pendiente, preparado, recogido y cancelado según los permisos | Cambiar estados desde los perfiles autorizados. Representación visual comprobada mediante F5A-P23, F5A-P33 y F5A-P40 | [Estados de encargos](evidencias/F5A-encargos-escritorio-02.PNG) | Parcialmente verificado |
-| R08 | Previsión diaria | Se muestran las cantidades de producción previstas para una fecha | Registrar varios encargos y consultar los totales (P05) | Captura del listado y comparación de cantidades | Pendiente |
-| R09 | Previsión por horas | Se pueden consultar encargos y cantidades por franja horaria | Filtrar los encargos por fecha y hora | Captura de los resultados filtrados | Pendiente |
-| R10 | Encargos cancelados | Los encargos cancelados permanecen registrados, pero no cuentan para producción | Cancelar un encargo y consultar la previsión (P05) | Registro de prueba y captura de los totales | Pendiente |
+| R08 | Previsión diaria | Se muestran las cantidades de producción previstas para una fecha | F5B-P05 y P06: totales diarios ficticios; P05 general pendiente | [Evidencia F5B](evidencias/F5B-disponibilidad-01.png) | Parcialmente verificado |
+| R09 | Previsión por horas | Se pueden consultar encargos y cantidades por franja horaria | F5B-P06: cantidades por franja con datos ficticios | [Evidencia F5B](evidencias/F5B-disponibilidad-01.png) | Parcialmente verificado |
+| R10 | Encargos cancelados | Los encargos cancelados permanecen registrados, pero no cuentan para producción | F5B-P07: exclusión de cancelados; P05 general pendiente | [Evidencia F5B](evidencias/F5B-disponibilidad-01.png) | Parcialmente verificado |
 | R11 | Consulta por tienda | El obrador puede filtrar los encargos según su tienda de origen | Consultar encargos de diferentes tiendas en una futura ampliación | Registro de cambios C01 | Aplazado |
 | R12 | Adaptación de interfaz | Las funciones principales pueden utilizarse en ordenador, tableta y móvil | Comprobar las pantallas en diferentes tamaños. Pruebas F5A-P05, F5A-P06, F5A-P15 a F5A-P21, F5A-P35 a F5A-P43, F5A-P45 a F5A-P47, F5A-P55, F5A-P61, F5A-P62 y F5A-P65 | [Inicio responsive](evidencias/F5A-inicio-responsive-01.PNG), [formulario responsive](evidencias/F5A-reserva-responsive-01.PNG) y [listado responsive](evidencias/F5A-encargos-responsive-03.PNG) | Parcialmente verificado |
 
@@ -78,10 +78,21 @@ No se consideran verificaciones completas de las funcionalidades que requieren J
 | C01 - Gestión de una única tienda | R11 | Se aplaza la gestión de varias tiendas para una futura ampliación |
 | C02 - Menú superior responsive | R12 | Aplicado y comprobado en las cuatro pantallas |
 | C03 - Disponibilidad de roscones | R03, R04 y R05 | Pendiente de implementar las restricciones de fechas y cantidades |
-| C04 - Disponibilidad de milhojas individuales | R03, R04 y R05 | Pendiente de implementar los límites diarios |
+| C04 - Disponibilidad de milhojas individuales | R03, R04 y R05 | Límites diarios simulados en Fase 5B; pendiente validación real |
 | C05 - Tartas de milhojas | R03 y R04 | Formatos incorporados al formulario y representados mediante datos ficticios en el listado. Pendiente de validación dinámica y almacenamiento |
 
 La información detallada de los cambios se encuentra en el archivo [registro-cambios.md](registro-cambios.md).
+
+### 4.3. Comprobaciones de Fase 5B
+
+| Requisito | Pruebas | Resultado y límite |
+|---|---|---|
+| R04 | F5B-P04, F5B-P08, F5B-P11 | Validación de fechas para milhojas; pendiente servidor |
+| R05 | F5B-P01, F5B-P04, F5B-P11 | Capacidad diaria simulada; pendiente cantidad solicitada y otros productos |
+| R08 | F5B-P05, F5B-P06 | Totales diarios ficticios; pendiente datos reales |
+| R09 | F5B-P06 | Previsión por franjas; pendiente integración con obrador |
+| R10 | F5B-P07 | Exclusión de cancelados ficticios; pendiente cancelación real |
+| R12 | F5B-P12 | Calendario comprobado a 1440, 768 y 375 px |
 
 ## 5. Registro de evidencias
 
@@ -143,8 +154,8 @@ La información recogida permitirá conocer qué funcionalidades están verifica
 
 | Estado | Número de requisitos |
 |---|---|
-| Pendiente | 6 |
-| Parcialmente verificado | 5 |
+| Pendiente | 2 |
+| Parcialmente verificado | 9 |
 | Cumplido | 0 |
 | Necesita corrección | 0 |
 | Aplazado | 1 |
@@ -167,12 +178,12 @@ En total, se han registrado 69 comprobaciones finales superadas.
 
 Durante el desarrollo de encargos.html se detectaron dos incidencias visuales, INC-06 e INC-07, que fueron corregidas y comprobadas correctamente.
 
-Los requisitos R03, R04, R06, R07 y R12 se encuentran parcialmente verificados.
+Los requisitos R03, R04, R05, R06, R07, R08, R09, R10 y R12 se encuentran parcialmente verificados.
 
 El requisito R11 queda aplazado debido al cambio de alcance aprobado en C01.
 
 Las pruebas funcionales generales P01 a P05 permanecen pendientes de ejecución completa.
 
-La maquetación y las comprobaciones de interfaz de la Fase 5A han finalizado. R12 permanece parcialmente verificado porque todavía deben comprobarse las funcionalidades reales en los distintos dispositivos. Queda pendiente comprobar el ZIP de entrega descomprimido.
+La maquetación y las comprobaciones de interfaz de la Fase 5A han finalizado. R12 permanece parcialmente verificado porque todavía deben comprobarse las funcionalidades reales en los distintos dispositivos. El ZIP de Fase 5A fue comprobado y entregado; queda pendiente el ZIP de Fase 5B.
 
 Los resultados y las evidencias se incorporarán progresivamente durante las siguientes fases del proyecto.

@@ -49,23 +49,37 @@ Desarrollar una aplicación que permita centralizar los encargos en una base de 
 - Número de tareas planificadas: 24.
 
 ## Estado actual del proyecto
-**Fase 3: Planificación de la ejecución.**
+**Fase 5B: Calendario de disponibilidad con JavaScript.**
 
-Actualmente se están organizando las tareas, sus dependencias, el cronograma, los recursos, los riesgos y el procedimiento de trabajo.
+Actualizado el 13/12/2026. Fase 5A entregada. Programación y pruebas funcionales de Fase 5B realizadas; pendientes PDF, vídeo y comprobación del ZIP definitivo.
 
-La aplicación todavía no está implementada. El código se incorporará al repositorio durante las siguientes etapas del desarrollo.
+- Cuatro pantallas responsive: inicio, nuevo encargo, listado y confirmación.
+- Calendario dinámico con navegación por meses y años, estados de disponibilidad, selección y hover mediante delegación de eventos.
+- Consulta de milhojas individuales con datos ficticios: 100 unidades diarias de lunes a jueves, aviso desde 80 y sin límite establecido de viernes a domingo.
+- Totales diarios y por franjas horarias, excluyendo encargos cancelados.
+- Sincronización de fecha y calendario únicamente para milhojas individuales.
+
+Los cierres del calendario son simulados. No se valida todavía la cantidad solicitada contra el saldo disponible ni la disponibilidad de otros productos. No hay almacenamiento real, autenticación ni validación de servidor. El formulario es demostrativo y solo debe utilizarse con datos ficticios.
+
+## Cómo probar el prototipo
+Abrir index.html directamente en el navegador, conservando las carpetas de recursos locales. Entrar en Nuevo encargo, seleccionar Milhojas individuales y consultar enero o febrero de 2027. No se necesita servidor para esta fase. Los datos de ejemplo tienen fechas fijas.
 
 ## Documentación
 La documentación del proyecto se encuentra en la carpeta [docs](docs/):
 
 - [Plan de ejecución](docs/plan-ejecucion.md)
 - [Cronograma](docs/cronograma.md)
+- [Registro de pruebas](docs/registro-pruebas.md)
+- [Registro de incidencias](docs/registro-incidencias.md)
+- [Registro de cambios](docs/registro-cambios.md)
+- [Matriz de requisitos](docs/matriz-requisitos.md)
 
 ## Alcance inicial
-La primera versión estará orientada a la gestión interna de encargos entre tienda y obrador. No incluirá venta online, pagos electrónicos, reparto a domicilio ni gestión de inventario.
+La primera versión estará orientada a la gestión interna de encargos entre una tienda y su obrador. No incluirá venta online, pagos electrónicos, reparto a domicilio ni gestión de inventario.
 
 ## Autor
 Miguel Ángel Moya González
 
 Proyecto Intermodular — 2.º Desarrollo de Aplicaciones Web (DAW).
 IES Severo Ochoa — Elche.
+

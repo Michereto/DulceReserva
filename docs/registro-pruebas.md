@@ -259,6 +259,44 @@ Tras modificar styles.css se comprueba que las pantallas anteriores mantienen su
 
 **Resultado:** 8 de 8 pruebas superadas. No se han detectado nuevos problemas. No se han guardado capturas adicionales específicas de estas pruebas.
 
+### 4.6. Fase 5A - Confirmación del encargo
+
+**Fecha de ejecución:** 13/12/2026.
+
+**Archivo comprobado:** confirmacion.html.
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F5A-P56 | Visual | Comprobar resumen y estado de ejemplo | Resumen y estado legibles | Resumen y estado correctos | Superada |
+| F5A-P57 | Navegación | Pulsar Consultar encargos | Abrir encargos.html | Página correcta | Superada |
+| F5A-P58 | Navegación | Pulsar Nuevo encargo | Abrir reserva.html | Página correcta | Superada |
+| F5A-P59 | Navegación | Comprobar breadcrumb | Enlaces correctos | Enlaces correctos | Superada |
+| F5A-P60 | Navegación | Enviar formulario con datos ficticios válidos | Abrir confirmacion.html | Página correcta | Superada |
+| F5A-P61 | Responsive | Comprobar tarjeta y botones a 390 px | Adaptación sin desbordamiento | Distribución correcta | Superada |
+| F5A-P62 | Responsive | Comprobar menú y footer en móvil | Adaptación correcta | Menú y footer correctos | Superada |
+| F5A-P63 | Offline | Abrir confirmacion.html sin conexión | Recursos locales visibles | Página operativa | Superada |
+
+**Resultado:** 8 de 8 pruebas superadas. El resumen es estático y no representa un encargo almacenado ni recupera los datos enviados por el formulario.
+
+Se revisaron las vistas de escritorio y móvil. La incorporación de las capturas a docs/evidencias/ queda por confirmar.
+
+### 4.7. Fase 5A - Navegación completa y revisión final
+
+**Fecha de ejecución:** 13/12/2026.
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F5A-P64 | Navegación | Recorrer Inicio, Nuevo encargo, formulario, confirmación, listado, nuevo encargo e Inicio | Completar el recorrido sin enlaces rotos | Recorrido completo correcto | Superada |
+| F5A-P65 | Responsive | Revisar las cuatro pantallas a 768 px | Adaptación a tablet | Adaptación correcta | Superada |
+| F5A-P66 | Visual / usabilidad | Revisar legibilidad y contraste de textos, botones y estados | Elementos legibles | Revisión visual satisfactoria | Superada |
+| F5A-P67 | Navegación | Comprobar enlaces sociales de las cuatro pantallas | Abrir redes sociales con conexión | Enlaces correctos | Superada |
+| F5A-P68 | Offline | Abrir index.html directamente desde la carpeta | No necesitar servidor | Apertura correcta | Superada |
+| F5A-P69 | Offline | Comprobar imágenes, fuentes, estilos y componentes sin Internet | Recursos locales operativos | Visualización correcta | Superada |
+
+**Resultado:** 6 de 6 comprobaciones superadas. El recorrido completo se registra como una sola prueba agrupada para evitar duplicidades.
+
+Se incorporaron enlaces de demostración a Instagram y Facebook y los ejemplos de estilo directo y externo del RA2.b. Se confirmó que la apariencia se mantiene. Los enlaces externos necesitan conexión, pero no son necesarios para visualizar el prototipo. La revisión de contraste fue visual, no una auditoría de accesibilidad.
+
 ## 5. Gestión de errores
 
 Cuando una prueba no alcance el resultado esperado, se registrará el problema en el documento registro-incidencias.md y, cuando corresponda, en GitHub Issues, indicando los pasos necesarios para reproducirlo.
@@ -271,16 +309,17 @@ No se utilizarán datos personales de clientes reales en las pruebas ni en las e
 
 ## 6. Estado actual
 
-**Última actualización:** 12/12/2026.
+**Última actualización:** 13/12/2026.
 
 | Pantalla | Pruebas realizadas | Superadas | Fallidas |
 |---|---|---|---|
 | index.html | 7 | 7 | 0 |
 | reserva.html | 15 | 15 | 0 |
 | encargos.html (incluye 3 comprobaciones de corrección) | 25 | 25 | 0 |
-| confirmacion.html | 0 | 0 | 0 |
+| confirmacion.html | 8 | 8 | 0 |
 | Regresión de index.html y reserva.html | 8 | 8 | 0 |
-| Total | 55 | 55 | 0 |
+| Navegación completa y revisión final | 6 | 6 | 0 |
+| Total | 69 | 69 | 0 |
 
 La tabla recoge los resultados finales tras las correcciones, no el número de intentos fallidos durante el desarrollo. Las incidencias INC-06 e INC-07 se documentarán por separado.
 
@@ -288,4 +327,4 @@ Las pruebas realizadas hasta el momento corresponden a la maquetación, navegaci
 
 Los cinco casos de prueba funcionales generales permanecen pendientes de ejecución completa.
 
-Los resultados se incorporarán progresivamente durante el desarrollo de DulceReserva.
+La revisión de la interfaz de la Fase 5A ha finalizado. Queda pendiente comprobar el ZIP de entrega una vez descomprimido. Los resultados de las siguientes fases se incorporarán progresivamente durante el desarrollo de DulceReserva.

@@ -77,8 +77,8 @@ Cuando se proponga una modificación, se seguirán estos pasos:
 - **Decisión:** Aprobado.
 - **Justificación de la decisión:** Facilita la navegación y la adaptación a diferentes tamaños de pantalla mediante Bootstrap.
 - **Documentación que debe actualizarse:** Diseño y prototipo.
-- **Fecha de aplicación:** 10/12/2026 en index.html y 12/12/2026 en reserva.html y encargos.html.
-- **Comprobación posterior:** Se ha comprobado el funcionamiento del menú superior en index.html, reserva.html y encargos.html, tanto en escritorio como en dispositivos móviles. El menú hamburguesa se abre y se cierra correctamente. Queda pendiente incorporar y comprobar el menú en confirmacion.html.
+- **Fecha de aplicación:** 10/12/2026 en index.html, 12/12/2026 en reserva.html y encargos.html y 13/12/2026 en confirmacion.html.
+- **Comprobación posterior:** Se ha comprobado el funcionamiento del menú superior en las cuatro pantallas (index.html, reserva.html, encargos.html y confirmacion.html), así como su adaptación a escritorio, tableta y móvil. El menú hamburguesa funciona correctamente. Cambio aplicado y verificado el 13/12/2026. Las comprobaciones finales se recogen en registro-pruebas.md.
 
 
 **Evidencias:**
@@ -213,19 +213,19 @@ El historial de GitHub permitirá consultar las actualizaciones realizadas en es
 
 ## 6. Estado actual
 
-**Última actualización:** 12/12/2026.
+**Última actualización:** 13/12/2026.
 
-A fecha de 12/12/2026 se han registrado cinco cambios reales durante la Fase 5, relacionados con el alcance, el diseño y las reglas de disponibilidad de DulceReserva.
+A fecha de 13/12/2026 se han registrado cinco cambios reales durante la Fase 5, relacionados con el alcance, el diseño y las reglas de disponibilidad de DulceReserva.
 
 Todos los cambios han sido aprobados por el responsable del proyecto.
 
-El cambio C02 se ha aplicado en index.html, reserva.html y encargos.html. Se ha comprobado su adaptación responsive y el funcionamiento del menú desplegable. Queda pendiente su aplicación y comprobación en confirmacion.html.
+El cambio C02 se ha aplicado y verificado en las cuatro pantallas. Se ha comprobado su adaptación responsive y el funcionamiento del menú desplegable. Se considera completado en la Fase 5A.
 
 El cambio C05 se ha aplicado parcialmente mediante la incorporación de los formatos de tartas de milhojas al formulario de nuevos encargos y su representación mediante datos ficticios en el listado.
 
 Los cambios C01, C03 y C04 permanecen pendientes de implementación completa.
 
-No se han registrado nuevas solicitudes de cambio durante las dos sesiones del 12/12/2026.
+No se han registrado nuevas solicitudes de cambio durante las sesiones del 12/12/2026 y el cierre de la Fase 5A del 13/12/2026. Los ajustes de los enlaces a redes sociales y el ejemplo de estilo directo y externo corresponden al cumplimiento del enunciado, no a cambios de alcance.
 
 Las correcciones visuales de los botones y del resaltado de las filas en dispositivos táctiles se han documentado como incidencias INC-06 e INC-07 en registro-incidencias.md.
 

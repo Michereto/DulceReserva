@@ -30,6 +30,8 @@ Registrar los problemas encontrados durante el desarrollo del proyecto, las solu
 | INC-07 | 12/12/2026 | Las filas de la tabla de encargos permanecían resaltadas al pulsarlas en dispositivos táctiles. | Baja | Desactivar el color de resaltado mediante una consulta de medios CSS para dispositivos sin hover. | Cerrada |
 | INC-08 | 13/12/2026 | El límite de milhojas bloqueaba fechas para otros productos. | Media | Mostrar el calendario y aplicar su validación únicamente al seleccionar milhojas individuales. | Cerrada |
 
+| INC-09 | 23/12/2026 | Configuración incorrecta de la clave primaria de encargos y restricción de unicidad no deseada en telefono. | Media | Establecer id_encargo como clave primaria autoincremental y retirar la unicidad de telefono. | Cerrada |
+
 ## 5. Comprobaciones y evidencias
 
 ### INC-01
@@ -141,17 +143,31 @@ Resultados en registro-pruebas.md. Se da por cerrada la incidencia.
 
 Se da por cerrada la incidencia. La disponibilidad específica de otros productos y la validación en servidor siguen pendientes.
 
+### INC-09
+
+**Fecha:** 23/12/2026. **Gravedad:** Media.
+
+**Descripción:** Durante la revisión de la tabla encargos se detectó una configuración incorrecta de la clave primaria y una restricción de unicidad en telefono, que no debe ser único porque un cliente puede realizar varios encargos.
+
+**Solución aplicada:** Se corrigió la estructura desde phpMyAdmin, dejando id_encargo como clave primaria con AUTO_INCREMENT y eliminando la restricción UNIQUE de telefono.
+
+**Comprobación posterior:** Se revisó la estructura corregida y se insertaron seis encargos con sus detalles. La consulta INNER JOIN recuperó los seis registros correctamente. También se exportó e importó el SQL en una base de datos temporal, recuperando las cinco tablas y los 28 registros. La inserción de varios encargos con el mismo teléfono queda pendiente de una prueba específica.
+
+Resultados en registro-pruebas.md. Se da por cerrada la incidencia de configuración. Permanece un índice redundante sobre id_encargo, que no impide continuar.
+
 ## 6. Estado actual
 
-**Última actualización:** 13/12/2026.
+**Última actualización:** 23/12/2026.
 
 | Gravedad | Registradas | Cerradas | Pendientes |
 |---|---|---|---|
 | Alta | 1 | 1 | 0 |
-| Media | 4 | 4 | 0 |
+| Media | 5 | 5 | 0 |
 | Baja | 3 | 3 | 0 |
-| Total | 8 | 8 | 0 |
+| Total | 9 | 9 | 0 |
 
 Durante la primera sesión del 12/12/2026 se desarrolló reserva.html y se superaron 15 pruebas sin nuevas incidencias. En la segunda sesión se desarrolló encargos.html y se corrigieron INC-06 e INC-07, con pruebas de regresión satisfactorias. La dificultad inicial para desplazar la tabla en móvil se resolvió mediante desplazamiento táctil, sin modificar código.
 
-Durante la Fase 5B del 13/12/2026 se corrigió y comprobó INC-08. No quedan incidencias abiertas en el registro.
+Durante la Fase 5B del 13/12/2026 se corrigió y comprobó INC-08.
+
+Durante la Fase 6 del 23/12/2026 se corrigió INC-09. Los errores de inserción #1062 (producto duplicado) y #1452 (usuario no válido) se resolvieron utilizando los datos correctos y se registraron como comprobaciones de las restricciones de la base de datos. No quedan incidencias abiertas en el registro.

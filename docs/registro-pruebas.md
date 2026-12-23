@@ -330,6 +330,35 @@ Se incorporaron enlaces de demostración a Instagram y Facebook y los ejemplos d
 
 La corrección del bloqueo entre productos (INC-08) se verificó en F5B-P11. Los cierres son simulados. Solo se calcula disponibilidad de milhojas individuales con datos ficticios; no se valida la cantidad solicitada contra el saldo ni se guardan encargos. La validación definitiva corresponde al servidor.
 
+### 4.9. Fase 6 - Base de datos y conexión PDO
+
+**Fecha de ejecución:** 23/12/2026.
+
+**Archivos comprobados:** config/conexion.php y bd/reservas.sql.
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F6-P01 | Integración | Revisar el diseñador y el SQL exportado | Cinco tablas, cinco claves primarias y cuatro claves foráneas correctas | Estructura correcta tras corregir la clave primaria de encargos | Superada |
+| F6-P02 | Validación | Intentar insertar un encargo sin un usuario válido | Rechazar la inserción por integridad referencial | MariaDB devuelve el error 1452; la inserción se realiza después con un usuario válido | Superada |
+| F6-P03 | Validación | Intentar insertar un producto con nombre duplicado | Rechazar el nombre duplicado | MariaDB devuelve el error 1062 | Superada |
+| F6-P04 | Integración | Ejecutar la prueba temporal de conexión PDO y consultar productos | Conectar y mostrar los tres productos | Conexión correcta y tres productos visibles | Superada |
+| F6-P05 | Integración | Consultar los encargos mediante INNER JOIN | Recuperar seis encargos con producto, variedad, cantidad y estado | Los seis registros coinciden con los datos previstos, incluido el cancelado | Superada |
+| F6-P06 | Integración | Importar reservas.sql en una base de datos temporal vacía | Restaurar cinco tablas y 28 registros | Se recuperan las cinco tablas y los 28 registros; posteriormente se elimina la base temporal | Superada |
+
+**Evidencias:**
+
+- [Modelo de base de datos](evidencias/F6-modelo-bd-01.png)
+- [Consulta de encargos de prueba](evidencias/F6-datos-prueba-01.png)
+- [Importación de la base de datos](evidencias/F6-importacion-bd-01.png)
+
+**Resultado:** 6 de 6 bloques de pruebas superados.
+
+Se han creado tres usuarios de prueba con contraseñas generadas mediante password_hash(), tres productos, diez variedades, seis encargos y seis detalles. La comprobación de las contraseñas mediante password_verify() queda pendiente del desarrollo del inicio de sesión.
+
+La clave primaria de encargos se corrigió tras revisar la primera exportación SQL. Los errores 1452 y 1062 confirman el funcionamiento de las restricciones comprobadas. La consulta de encargos incluye el registro cancelado; su exclusión de los totales de producción se comprobará al implementar la previsión real.
+
+La conexión PDO y la importación inicial están comprobadas. Todavía no se ha implementado el registro de encargos desde la aplicación, la autenticación, los permisos ni la validación real de disponibilidad.
+
 ## 5. Gestión de errores
 
 Cuando una prueba no alcance el resultado esperado, se registrará el problema en el documento registro-incidencias.md y, cuando corresponda, en GitHub Issues, indicando los pasos necesarios para reproducirlo.
@@ -342,9 +371,9 @@ No se utilizarán datos personales de clientes reales en las pruebas ni en las e
 
 ## 6. Estado actual
 
-**Última actualización:** 13/12/2026.
+**Última actualización:** 23/12/2026.
 
-| Pantalla | Pruebas realizadas | Superadas | Fallidas |
+| Pantalla o bloque | Pruebas realizadas | Superadas | Fallidas |
 |---|---|---|---|
 | index.html | 7 | 7 | 0 |
 | reserva.html | 15 | 15 | 0 |
@@ -354,10 +383,14 @@ No se utilizarán datos personales de clientes reales en las pruebas ni en las e
 | Navegación completa y revisión final | 6 | 6 | 0 |
 | Total Fase 5A | 69 | 69 | 0 |
 | Fase 5B (bloques agrupados) | 13 | 13 | 0 |
+| Fase 6 - Base de datos y conexión PDO | 6 | 6 | 0 |
+| **Total acumulado** | **88** | **88** | **0** |
 
 La tabla recoge los resultados finales tras las correcciones, no el número de intentos fallidos durante el desarrollo. Las incidencias INC-06, INC-07 e INC-08 se documentan en registro-incidencias.md.
 
 Se han completado las comprobaciones de interfaz de Fase 5A y los 13 bloques funcionales de Fase 5B.
+
+En la Fase 6 se han completado seis bloques de pruebas de base de datos y conexión PDO.
 
 Los cinco casos de prueba funcionales generales permanecen pendientes de ejecución completa.
 

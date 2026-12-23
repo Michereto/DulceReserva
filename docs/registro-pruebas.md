@@ -359,6 +359,27 @@ La clave primaria de encargos se corrigió tras revisar la primera exportación 
 
 La conexión PDO y la importación inicial están comprobadas. Todavía no se ha implementado el registro de encargos desde la aplicación, la autenticación, los permisos ni la validación real de disponibilidad.
 
+### 4.10. Fase 6 - Migración a PHP
+
+**Fecha de ejecución:** 23/12/2026.
+
+**Archivos comprobados:** index.php y carpetas includes/ y vistas/.
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F6-P07 | Integración | Incorporar cabecera, menú y pie comunes | Mostrar los elementos compartidos correctamente | Elementos comunes visibles | Superada |
+| F6-P08 | Regresión | Migrar la página de inicio | Mantener diseño, carrusel y navegación | Funcionamiento correcto | Superada |
+| F6-P09 | Regresión | Migrar el formulario de nuevo encargo | Mantener formulario y calendario | Funcionamiento correcto tras resolver el problema inicial de visualización | Superada |
+| F6-P10 | Regresión | Migrar el listado de encargos | Mantener tabla, filtros visuales y estados | Diseño y navegación correctos | Superada |
+| F6-P11 | Integración | Enviar formulario mediante POST | Acceder a la confirmación de ejemplo | Confirmación visible y enlaces correctos | Superada |
+| F6-P12 | Regresión | Eliminar los HTML originales y recorrer la aplicación | Navegación sin dependencias de los HTML | Las cuatro vistas PHP funcionan correctamente | Superada |
+
+**Resultado:** 6 de 6 bloques de pruebas superados.
+
+La aplicación dispone de un controlador frontal y elementos comunes reutilizables. Se mantiene el diseño del prototipo anterior. El problema inicial de visualización del formulario quedó resuelto, sin confirmar su causa exacta.
+
+Los encargos y la disponibilidad todavía utilizan datos ficticios. Queda pendiente incorporar la autenticación, los permisos y las operaciones reales con la base de datos.
+
 ## 5. Gestión de errores
 
 Cuando una prueba no alcance el resultado esperado, se registrará el problema en el documento registro-incidencias.md y, cuando corresponda, en GitHub Issues, indicando los pasos necesarios para reproducirlo.
@@ -384,13 +405,14 @@ No se utilizarán datos personales de clientes reales en las pruebas ni en las e
 | Total Fase 5A | 69 | 69 | 0 |
 | Fase 5B (bloques agrupados) | 13 | 13 | 0 |
 | Fase 6 - Base de datos y conexión PDO | 6 | 6 | 0 |
-| **Total acumulado** | **88** | **88** | **0** |
+| Fase 6 - Migración a PHP | 6 | 6 | 0 |
+| **Total acumulado** | **94** | **94** | **0** |
 
 La tabla recoge los resultados finales tras las correcciones, no el número de intentos fallidos durante el desarrollo. Las incidencias INC-06, INC-07 e INC-08 se documentan en registro-incidencias.md.
 
 Se han completado las comprobaciones de interfaz de Fase 5A y los 13 bloques funcionales de Fase 5B.
 
-En la Fase 6 se han completado seis bloques de pruebas de base de datos y conexión PDO.
+En la Fase 6 se han completado doce bloques de pruebas: seis de base de datos y conexión PDO y seis de migración a PHP.
 
 Los cinco casos de prueba funcionales generales permanecen pendientes de ejecución completa.
 

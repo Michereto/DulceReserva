@@ -1,5 +1,8 @@
 <?php
 
+// Iniciar la sesión
+session_start();
+
 // Obtener la acción solicitada
 $action = $_GET["action"] ?? "inicio";
 
@@ -44,7 +47,33 @@ switch ($action) {
         require "includes/menu.php";
         require "vistas/confirmacion.php";
         require "includes/pie.php";
-        break;    
+        break;
+
+    case "login":
+        $titulo = "Iniciar sesión";
+        $pagina = "login";
+
+        require "controladores/sesiones.php";
+        require "includes/cabecera.php";
+        require "includes/menu.php";
+        require "vistas/login.php";
+        require "includes/pie.php";
+        break;
+
+    case "logout":
+
+        if ($_SERVER["REQUEST_METHOD"] === "POST") {
+
+            // Eliminar los datos de la sesión
+            $_SESSION = [];
+
+            // Destruir la sesión
+            session_destroy();
+
+        }
+
+        header("Location: index.php?action=login");
+        exit;
 
     default:
         http_response_code(404);

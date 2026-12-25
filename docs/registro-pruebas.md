@@ -353,11 +353,11 @@ La corrección del bloqueo entre productos (INC-08) se verificó en F5B-P11. Los
 
 **Resultado:** 6 de 6 bloques de pruebas superados.
 
-Se han creado tres usuarios de prueba con contraseñas generadas mediante password_hash(), tres productos, diez variedades, seis encargos y seis detalles. La comprobación de las contraseñas mediante password_verify() queda pendiente del desarrollo del inicio de sesión.
+Se han creado tres usuarios de prueba con contraseñas generadas mediante password_hash(), tres productos, diez variedades, seis encargos y seis detalles. La comprobación de las contraseñas mediante password_verify() quedó pendiente en este bloque y se realizó posteriormente en F6-P14.
 
 La clave primaria de encargos se corrigió tras revisar la primera exportación SQL. Los errores 1452 y 1062 confirman el funcionamiento de las restricciones comprobadas. La consulta de encargos incluye el registro cancelado; su exclusión de los totales de producción se comprobará al implementar la previsión real.
 
-La conexión PDO y la importación inicial están comprobadas. Todavía no se ha implementado el registro de encargos desde la aplicación, la autenticación, los permisos ni la validación real de disponibilidad.
+La conexión PDO y la importación inicial están comprobadas. En el momento de estas pruebas todavía no se había implementado el registro de encargos desde la aplicación, la autenticación, los permisos ni la validación real de disponibilidad.
 
 ### 4.10. Fase 6 - Migración a PHP
 
@@ -378,7 +378,30 @@ La conexión PDO y la importación inicial están comprobadas. Todavía no se ha
 
 La aplicación dispone de un controlador frontal y elementos comunes reutilizables. Se mantiene el diseño del prototipo anterior. El problema inicial de visualización del formulario quedó resuelto, sin confirmar su causa exacta.
 
-Los encargos y la disponibilidad todavía utilizan datos ficticios. Queda pendiente incorporar la autenticación, los permisos y las operaciones reales con la base de datos.
+Los encargos y la disponibilidad todavía utilizan datos ficticios. Al finalizar este bloque quedaba pendiente incorporar la autenticación, los permisos y las operaciones reales con la base de datos.
+
+### 4.11. Fase 6 - Inicio y cierre de sesión
+
+**Fecha de ejecución:** 25/12/2026.
+
+**Archivos comprobados:** index.php, vistas/login.php, modelos/usuarios.php, controladores/sesiones.php e includes/menu.php.
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F6-P13 | Visual / responsive / validación | Revisar el formulario de login, ocultación de contraseña y campos obligatorios | Diseño adaptable y rechazo del formulario vacío | Diseño correcto y validación HTML operativa | Superada |
+| F6-P14 | Integración | Iniciar sesión con las cuentas de administrador, tienda y obrador | Verificar las contraseñas almacenadas y acceder a Inicio | Las tres cuentas acceden correctamente mediante PDO y password_verify() | Superada |
+| F6-P15 | Validación | Introducir una contraseña incorrecta y un correo inexistente | Rechazar las credenciales y mostrar un mensaje de error | Se muestra el mensaje de error y no se inicia sesión | Superada |
+| F6-P16 | Funcional | Comprobar el nombre y el rol en el menú con las tres cuentas | Mostrar los datos del usuario conectado | Nombre y rol correctos en las tres cuentas | Superada |
+| F6-P17 | Funcional | Recargar y navegar entre páginas con sesión iniciada | Mantener la sesión | La sesión permanece activa durante la navegación | Superada |
+| F6-P18 | Funcional | Cerrar sesión con las tres cuentas y recargar la página | Redirigir al login y eliminar los datos de sesión | Cierre correcto sin recuperar la sesión anterior | Superada |
+
+**Resultado:** 6 de 6 bloques de pruebas superados, agrupando las comprobaciones del formulario y las 15 comprobaciones finales de autenticación.
+
+Se utiliza una consulta preparada para buscar al usuario, password_verify() para verificar la contraseña y session_regenerate_id(true) al iniciar sesión. Se almacenan el identificador, el nombre y el rol en la sesión. La regeneración del identificador está implementada, pero no se ha comprobado por separado.
+
+**Evidencia prevista:** docs/evidencias/F6-login-01.png (captura del usuario de tienda conectado; incorporación pendiente de confirmar).
+
+Quedan pendientes el registro de usuarios, la cookie funcional, la eliminación de la cookie de sesión al cerrar sesión, el refuerzo de la validación de entradas en el servidor y la protección de páginas y acciones según el rol. El inicio de sesión operativo no implica que los permisos estén implementados.
 
 ## 5. Gestión de errores
 
@@ -392,7 +415,7 @@ No se utilizarán datos personales de clientes reales en las pruebas ni en las e
 
 ## 6. Estado actual
 
-**Última actualización:** 23/12/2026.
+**Última actualización:** 25/12/2026.
 
 | Pantalla o bloque | Pruebas realizadas | Superadas | Fallidas |
 |---|---|---|---|
@@ -406,13 +429,14 @@ No se utilizarán datos personales de clientes reales en las pruebas ni en las e
 | Fase 5B (bloques agrupados) | 13 | 13 | 0 |
 | Fase 6 - Base de datos y conexión PDO | 6 | 6 | 0 |
 | Fase 6 - Migración a PHP | 6 | 6 | 0 |
-| **Total acumulado** | **94** | **94** | **0** |
+| Fase 6 - Inicio y cierre de sesión | 6 | 6 | 0 |
+| **Total acumulado** | **100** | **100** | **0** |
 
 La tabla recoge los resultados finales tras las correcciones, no el número de intentos fallidos durante el desarrollo. Las incidencias INC-06, INC-07 e INC-08 se documentan en registro-incidencias.md.
 
 Se han completado las comprobaciones de interfaz de Fase 5A y los 13 bloques funcionales de Fase 5B.
 
-En la Fase 6 se han completado doce bloques de pruebas: seis de base de datos y conexión PDO y seis de migración a PHP.
+En la Fase 6 se han completado dieciocho bloques de pruebas: seis de base de datos y conexión PDO, seis de migración a PHP y seis de inicio y cierre de sesión.
 
 Los cinco casos de prueba funcionales generales permanecen pendientes de ejecución completa.
 

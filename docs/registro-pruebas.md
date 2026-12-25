@@ -401,7 +401,29 @@ Se utiliza una consulta preparada para buscar al usuario, password_verify() para
 
 **Evidencia prevista:** docs/evidencias/F6-login-01.png (captura del usuario de tienda conectado; incorporación pendiente de confirmar).
 
-Quedan pendientes el registro de usuarios, la cookie funcional, la eliminación de la cookie de sesión al cerrar sesión, el refuerzo de la validación de entradas en el servidor y la protección de páginas y acciones según el rol. El inicio de sesión operativo no implica que los permisos estén implementados.
+Al finalizar este bloque quedaban pendientes el registro de usuarios (comprobado posteriormente en el apartado 4.12), la cookie funcional, la eliminación de la cookie de sesión al cerrar sesión, el refuerzo de la validación de entradas en el servidor y la protección de páginas y acciones según el rol. El inicio de sesión operativo no implica que los permisos estén implementados.
+
+### 4.12. Fase 6 - Registro de usuarios
+
+**Fecha de ejecución:** 25/12/2026.
+
+**Archivos comprobados:** index.php, vistas/registro.php, vistas/login.php, modelos/usuarios.php y controladores/usuarios.php.
+
+| ID | Tipo | Acción realizada | Resultado esperado | Resultado obtenido | Estado |
+|---|---|---|---|---|---|
+| F6-P19 | Visual / navegación | Revisar el formulario y los enlaces entre login y registro | Mostrar los cuatro campos y permitir la navegación | Formulario y enlaces correctos | Superada |
+| F6-P20 | Integración | Registrar un usuario ficticio y consultar phpMyAdmin | Insertar el usuario mediante PDO y redirigir al login | Cuarto usuario registrado correctamente | Superada |
+| F6-P21 | Integración | Revisar la contraseña, el rol y el estado del nuevo usuario | Almacenar un hash y asignar obrador y activo | Datos correctos en la tabla usuarios | Superada |
+| F6-P22 | Validación | Probar correo duplicado, contraseñas distintas, contraseña corta, campos vacíos y nombre con espacios | Rechazar los datos incorrectos sin insertar usuarios adicionales | Validaciones correctas; se mantienen cuatro usuarios | Superada |
+| F6-P23 | Funcional | Iniciar sesión con el nuevo usuario | Acceder y mostrar nombre y rol obrador | Inicio de sesión y menú correctos | Superada |
+
+**Resultado:** 5 de 5 bloques de pruebas superados.
+
+El registro utiliza consultas preparadas y password_hash(). El rol obrador se asigna desde el modelo, sin permitir elegirlo en el formulario. Se han incorporado validaciones HTML y PHP. Las pruebas se han realizado en el entorno local con datos ficticios.
+
+**Evidencia prevista:** docs/evidencias/F6-registro-01.png (captura de la tabla usuarios; incorporación pendiente de confirmar).
+
+El acceso al registro es provisional y todavía permite crear cuentas activas sin autorización. Quedan pendientes la restricción del registro, la protección de páginas y acciones, las cookies y el refuerzo de la autenticación. No se ha realizado una auditoría de seguridad ni pruebas específicas de manipulación de peticiones POST.
 
 ## 5. Gestión de errores
 
@@ -430,13 +452,14 @@ No se utilizarán datos personales de clientes reales en las pruebas ni en las e
 | Fase 6 - Base de datos y conexión PDO | 6 | 6 | 0 |
 | Fase 6 - Migración a PHP | 6 | 6 | 0 |
 | Fase 6 - Inicio y cierre de sesión | 6 | 6 | 0 |
-| **Total acumulado** | **100** | **100** | **0** |
+| Fase 6 - Registro de usuarios | 5 | 5 | 0 |
+| **Total acumulado** | **105** | **105** | **0** |
 
 La tabla recoge los resultados finales tras las correcciones, no el número de intentos fallidos durante el desarrollo. Las incidencias INC-06, INC-07 e INC-08 se documentan en registro-incidencias.md.
 
 Se han completado las comprobaciones de interfaz de Fase 5A y los 13 bloques funcionales de Fase 5B.
 
-En la Fase 6 se han completado dieciocho bloques de pruebas: seis de base de datos y conexión PDO, seis de migración a PHP y seis de inicio y cierre de sesión.
+En la Fase 6 se han completado veintitrés bloques de pruebas: seis de base de datos y conexión PDO, seis de migración a PHP, seis de inicio y cierre de sesión y cinco de registro de usuarios.
 
 Los cinco casos de prueba funcionales generales permanecen pendientes de ejecución completa.
 

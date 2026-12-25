@@ -75,6 +75,17 @@ switch ($action) {
         header("Location: index.php?action=login");
         exit;
 
+    case "registro":
+        $titulo = "Registro";
+        $pagina = "registro";
+
+        require "controladores/usuarios.php";
+        require "includes/cabecera.php";
+        require "includes/menu.php";
+        require "vistas/registro.php";
+        require "includes/pie.php";
+        break;
+
     default:
         http_response_code(404);
         echo "Página no encontrada.";

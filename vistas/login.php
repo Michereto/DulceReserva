@@ -70,6 +70,16 @@
 
                     </form>
 
+                    <!-- Enlace al registro de usuarios -->
+                    <div class="text-center mt-3">
+
+                        <p class="mb-0">
+                            ¿No tienes cuenta?
+                            <a href="index.php?action=registro">Crear cuenta</a>
+                        </p>
+
+                    </div>
+
                 </div>
             </div>
 
